@@ -1,0 +1,72 @@
+/* Shared by the pages a guest sees: one column, coupon first. */
+.page {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 472px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-7);
+}
+
+.page h1 {
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 78%;
+  text-wrap: balance;
+}
+
+.page h2 {
+  margin-top: var(--space-4);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.page a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.small {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--text-muted);
+}
+
+/* The coupon's counterfoil: plain white, so the code scans. */
+.counterfoil {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--coupon-blank);
+  color: var(--print);
+  font-weight: 600;
+}
+
+.counterfoil svg {
+  width: min(100%, 232px);
+}
+
+.quiet {
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.outline {
+  width: 100%;
+  min-height: 56px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  background: none;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}

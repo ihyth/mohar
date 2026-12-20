@@ -11,3 +11,4 @@ certs/
 *.pkpass
 .env*
 !.env.example
+.data/

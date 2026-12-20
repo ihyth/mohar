@@ -1,6 +1,6 @@
 # Plan: get the card onto a guest's phone, without an Apple account
 
-Dec 20, 2026. Status: proposed, nothing here is built yet.
+Dec 20, 2026. Status: steps 1 to 6 built. Not yet tried on a real phone, and the Google Wallet button is not yet tried with a real Google account.
 
 **Goal:** you scan a QR poster with your own phone, get a card, and watch a stamp land on it. Cost: ₹0.
 
@@ -43,7 +43,7 @@ Poster QR  ->  /c/test-cafe  ->  tap "Get my card"  ->  /p/<serial>
 
 ### Step 1: save real data on this Mac
 - `lib/db/client.ts`: with no `DATABASE_URL`, development uses PGlite saved in `.data/` (git-ignored). Nothing to install.
-- `scripts/seed.ts`: a test cafe, outlet, card and staff member.
+- `lib/db/seed.ts`: adds a test cafe, outlet, card and staff member the first time. Delete `.data/` to start fresh.
 
 ### Step 2: stamping that can't go wrong
 - `lib/stamp/service.ts`: add a stamp or redeem in one transaction. Locks the card first, uses the existing `lib/stamp/rules.ts`, logs the visit, and queues the Google update.
@@ -63,7 +63,7 @@ Poster QR  ->  /c/test-cafe  ->  tap "Get my card"  ->  /p/<serial>
 - Hidden from search engines. Anyone with the link can see the card, so it never shows personal details.
 
 ### Step 5: test poster, `/dev/poster`
-- A QR code pointing to this Mac's Wi-Fi address. Development only.
+- A QR code pointing to this Mac's Wi-Fi address, with buttons to add a stamp or redeem. Development only.
 
 ### Step 6: Google Wallet button
 - `lib/google/wallet.ts`: creates the card in Google Wallet and updates it after each stamp. Failed updates stay queued and are retried.
@@ -119,6 +119,13 @@ Ten people is enough to spot big problems, not to prove demand. The pilot gate i
 - **Now:** nothing.
 - **For step 6:** open the free Google Wallet issuer account and add your own Google account as a test user. I'll guide you through the keys. They go in `.env`, never in chat or GitHub.
 - **Later, only if Part 4 says so:** the Apple Developer account.
+
+## Known gaps, to fix before real guests use it
+- **Page weight:** the first load is about 290 KB, over the 150 KB target. About 180 KB is the Next.js framework and 104 KB is the font. The page and the Get my card button work before either arrives.
+- **Unused cards:** nothing deletes cards after 180 days yet. The privacy page says cards are kept until the guest deletes them, which is true today.
+- **Privacy wording** is a draft and needs a proper review.
+- **Limits:** nothing stops someone creating thousands of cards. Needed before this goes online.
+- **Simultaneous stamps:** tested on the local database, which runs one change at a time. Test again on hosted Postgres.
 
 ## Change to the original order
 This brings forward part of Milestone 4 (guest pages, web card) and part of Milestone 2 (Google updates). It's worth doing before the pilot because it gives you something real to show cafes. The staff scanner and owner screens still wait for the pilot gate.

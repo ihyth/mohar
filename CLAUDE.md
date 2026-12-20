@@ -23,7 +23,12 @@ Next.js App Router, TypeScript strict, Drizzle + Postgres, passkit-generator, Go
 ## Commands
 pnpm dev | pnpm test | pnpm typecheck | pnpm build | pnpm db:generate | pnpm db:push (needs DATABASE_URL)
 
-`/dev/stamp` shows the StampGrid test page in dev only.
+pnpm stamp:add [serial] [--skip-cooldown] | pnpm stamp:redeem [serial] (need `pnpm dev`; default is the newest card)
+
+Dev-only pages: `/dev/poster` (QR poster and stamp buttons), `/dev/stamp` (StampGrid).
+Without DATABASE_URL, dev saves to `.data/` (PGlite, one program at a time). Delete it to start fresh.
+If new pages give 404 in dev, restart `pnpm dev`.
 
 ## Status
-Milestone 0 done. Do not build past Milestone 2 until the cafe pilot passes its gate (docs/spec.md).
+Milestone 0 done, plus the guest card without Apple Wallet (docs/plan-guest-card.md, with known gaps).
+Apple Wallet waits until the owner buys the developer account. Do not build past Milestone 2 until the cafe pilot passes its gate (docs/spec.md).
