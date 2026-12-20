@@ -1,46 +1,72 @@
 import type { CSSProperties } from "react";
-import { StampIcon, type StampIconName } from "./StampIcon";
+import { RubberStamp } from "./RubberStamp";
 import css from "./StampGrid.module.css";
+import { Tumbler } from "./Tumbler";
 
 export type StampCount = 6 | 8 | 10;
 
-// Looks hand-stamped, but fixed per slot: server and browser must agree, and a
-// stamp should not change angle between visits. All within -6 to 6 degrees.
-const TILTS = [-4, 3, -2, 5, -5, 2, 6, -3, 4, -6];
+// How each stamp landed: turn (degrees), sideways and up/down slip (% of stamp).
+// Fixed per box, so server and browser agree and stamps stay put between visits.
+const LANDINGS = [
+  [-11, -3, 2], [7, 4, -4], [-4, -2, 5], [14, 3, 1], [-8, 2, -3],
+  [5, -5, 3], [-15, 3, -2], [9, -3, -4], [-6, 4, 3], [11, -2, 2],
+] as const;
 
 type Props = {
   count: StampCount;
-  filled: number;
-  icon?: StampIconName;
-  /** Plays the stamp-slam on the newest stamp. Change `key` to replay it. */
+  /** One entry per stamp, oldest first: the visit date, such as "20 Dec". */
+  visits: string[];
+  cafe: string;
+  place: string;
+  reward: string;
+  /** Plays the slam on the newest stamp. Change `key` to replay it. */
   justFilled?: boolean;
 };
 
-export function StampGrid({ count, filled, icon = "cup", justFilled = false }: Props) {
-  const stamps = Math.max(0, Math.min(filled, count));
+export function StampGrid({ count, visits, cafe, place, reward, justFilled = false }: Props) {
+  const stamps = Math.min(visits.length, count);
   const full = stamps === count;
 
   return (
     <div
       role="img"
-      aria-label={`${stamps} of ${count} stamps${full ? ", card full" : ""}`}
-      className={css.grid}
-      data-full={full || undefined}
+      aria-label={`${cafe}, ${place}. ${stamps} of ${count} stamps${full ? ", card full" : ""}. Reward: ${reward}`}
+      className={css.coupon}
+      data-new={(justFilled && stamps > 0) || undefined}
       style={{ "--columns": count / 2 } as CSSProperties}
     >
-      {Array.from({ length: count }, (_, i) => {
-        const isFilled = i < stamps;
-        const isNew = justFilled && i === stamps - 1;
-        return (
-          <span key={i} className={css.slot} data-filled={isFilled || undefined} data-new={isNew || undefined}>
-            {isFilled && (
-              <span className={css.mark} style={{ "--tilt": `${TILTS[i]}deg` } as CSSProperties}>
-                <StampIcon name={icon} />
-              </span>
-            )}
-          </span>
-        );
-      })}
+      <div className={css.head}>
+        <span className={css.cafe}>{cafe}</span>
+        <span>{place}</span>
+      </div>
+      <div className={css.boxes}>
+        {Array.from({ length: count }, (_, i) => {
+          const [turn, x, y] = LANDINGS[i]!;
+          const landing = { "--turn": `${turn}deg`, "--x": `${x}%`, "--y": `${y}%`, "--wear": `${i * 37}px ${i * 53}px` };
+          const isReward = i === count - 1;
+          return (
+            <div key={i} className={css.box} data-reward={isReward || undefined}>
+              {isReward ? (
+                <>
+                  <Tumbler className={css.tumbler} />
+                  <span className={css.free}>Free</span>
+                </>
+              ) : (
+                <span className={css.number}>{i + 1}</span>
+              )}
+              {i < stamps && (
+                <span
+                  className={css.stamp}
+                  data-new={(justFilled && i === stamps - 1) || undefined}
+                  style={landing as CSSProperties}
+                >
+                  <RubberStamp cafe={cafe} place={place} date={visits[i]} />
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -60,23 +60,27 @@ See `lib/db/schema.ts`. Added to the PDF's tables: `session`, `wallet_update`, `
 - Staff: POST `/api/stamp`, `/api/redeem`; GET `/api/passes/:serial`
 - Owner: CRUD on `/api/cards`, `/api/outlets`, `/api/invites`, `/api/staff`; GET `/api/stats`
 
-## Design: "ink stamp on a cafe ledger"
-1. The stamp is the hero.
+## Design: a coffee coupon on a steel counter **[changed]**
+The PDF's "ink stamp on a cafe ledger" look (cream paper, serif, terracotta) was dropped: it looked generic.
+
+1. The stamp is the hero: a real rubber stamp with the cafe's name round the ring and the visit date in the middle. It lands crooked, with patchy ink. Nothing else competes with it.
 2. Counter speed first: staff screens are read at arm's length, in sun, one-handed.
 3. The cafe's brand, not ours, on guest pages.
-4. Honest, plain words: "3 more for your free coffee".
+4. Honest, plain words: "3 more for a free filter coffee".
 5. Works on a ₹8,000 Android phone: pages under 150 KB first load.
 
-Colour, spacing, radius and motion values are in `styles/tokens.css`.
-- Body text contrast is at least 4.5:1. Never turmeric text on paper. Turmeric on coffee is 3.9:1, so large text only **[changed]**.
-- Cafe colours are checked on save; text switches to ink or paper if contrast fails.
-- Type: Young Serif 40/44, 32/36. Hanken Grotesk 16/24, 14/20, 12/16 in 400, 500, 700. IBM Plex Mono 56/56 on the scanner, 14/20 in tables.
-- Focus: 2px ink border, 3px turmeric outer ring. One shadow only.
-- The stamp moment: 380 ms slam, ink-bleed ring, 30 ms vibration. iPhone browsers do not vibrate, so the animation must be enough alone **[changed]**. With reduced motion, fade only.
+Values are in `styles/tokens.css`.
+- Colour: steel-grey counter, coupon paper (the cafe's colour), bottle-green print, violet stamp ink. Violet is only for stamps and the main button. Dark theme is bottle green; the coupon stays the same.
+- The cafe colour is a paper tint, so it must be light enough for green print and violet ink (4.5:1). The card designer uses a dark brand colour as the print colour instead.
+- Type: Anek Latin only, heavy and narrow for headlines and numbers. Anek Tamil, Kannada and Devanagari match it.
+- Shape: printed boxes and punched edges. No shadows, pills or floating cards. Buttons have 4px corners.
+- Focus: 3px outline in the action colour.
+- The stamp moment: 320 ms slam, the coupon dips as it lands, 30 ms vibration on Android. With reduced motion, fade only.
 
 ### Components
 - Button: primary, secondary, ghost, danger. Min height 48, scanner 72.
-- StampGrid: 6, 8, 10 slots; empty, filled, just-filled, full.
+- StampGrid: the coupon. 6, 8 or 10 numbered boxes; the last shows the reward. Empty, stamped, just stamped, full.
+- RubberStamp: cafe, place and date. Without a date it shows a tumbler.
 - PassPreview: apple, google; invite, active, full.
 - ScanResult: ok, cooldown, wrong-cafe, removed, full. Colour band, one sentence, one action.
 - Field (label always above), StatTile, Toast (4 s), Sheet, EmptyState.
@@ -84,7 +88,7 @@ Colour, spacing, radius and motion values are in `styles/tokens.css`.
 ### Wallet artwork
 - Apple: logo 160 x 50 pt, strip 375 x 144 pt with the stamp row baked in (@2x, @3x), background is the cafe colour. Primary field "5 of 8", secondary reward. Back: outlets, terms, remove-card help.
 - Google: program logo, hero image with the same stamp row, `loyaltyPoints.label` = "Stamps".
-- Images are made on the server per card and stamp count, then cached. Check current sizes with Apple and Google in Milestone 1.
+- Wallet images use stamps without dates, so one image per card and stamp count can be cached **[changed]**. Check current sizes with Apple and Google in Milestone 1.
 
 ## Screens
 **Guest**

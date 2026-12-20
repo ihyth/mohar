@@ -1,0 +1,89 @@
+.hero {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+.name {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.pitch h1 {
+  margin: var(--space-5) 0 var(--space-4);
+  font-size: clamp(50px, 15.500vw, 104px);
+  line-height: 0.9;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+}
+
+.pitch p:last-child {
+  max-width: 34ch;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.try {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.how {
+  padding: var(--space-7) var(--space-4) var(--space-8);
+  background: var(--print);
+  color: var(--coupon-blank);
+}
+
+.how > * {
+  max-width: 1148px;
+  margin-inline: auto;
+}
+
+.how h2 {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 78%;
+}
+
+.how ol {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  list-style-position: inside;
+}
+
+.how li::marker {
+  content: none;
+}
+
+.how h3 {
+  color: var(--coupon);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.how li p {
+  max-width: 36ch;
+}
+
+@media (min-width: 860px) {
+  .hero {
+    grid-template-columns: 5fr 6fr;
+    gap: var(--space-8);
+    align-items: center;
+    min-height: min(82dvh, 800px);
+  }
+  .pitch h1 {
+    font-size: min(7.8vw, 94px);
+  }
+  .how ol {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+}

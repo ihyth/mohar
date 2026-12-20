@@ -1,105 +1,154 @@
-.grid {
+.coupon {
+  --hole: 4px;
+  container-type: inline-size;
+  isolation: isolate;
+  padding: 18px 14px;
+  background: var(--coupon);
+  color: var(--print);
+  /* Torn off a roll: punched holes along the top and bottom. */
+  mask:
+    radial-gradient(circle var(--hole) at 50% 0, #0000 94%, #000) 0 0 / 13px 51%,
+    radial-gradient(circle var(--hole) at 50% 100%, #0000 94%, #000) 0 100% / 13px 51%;
+  mask-repeat: round no-repeat;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  padding-bottom: 10px;
+  font-size: clamp(15px, 4.6cqi, 22px);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.cafe {
+  font-size: 1.75em;
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 78%;
+}
+
+.boxes {
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-card);
-  background: var(--paper-raised);
-  box-shadow: var(--shadow);
+  border: solid var(--print);
+  border-width: 2px 0 0 2px;
 }
 
-.grid[data-full] {
-  outline: 3px solid var(--turmeric);
-}
-
-.slot {
+.box {
   position: relative;
-  aspect-ratio: 1;
-  border: 2px dashed color-mix(in srgb, var(--ink-muted) 55%, transparent);
-  border-radius: var(--radius-full);
-}
-
-.slot[data-filled] {
-  border-color: transparent;
-}
-
-/* Two rings and an icon, like a rubber stamp. */
-.mark {
-  position: absolute;
-  inset: -2px;
   display: grid;
   place-items: center;
+  aspect-ratio: 6 / 7;
+  border: solid var(--print);
+  border-width: 0 2px 2px 0;
+}
+
+.number {
+  font-size: calc(74cqi / var(--columns));
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 75%;
+  /* Anek's figures sit a little high in their line box. */
+  transform: translateY(6%);
+}
+
+.box[data-reward] {
+  align-content: center;
+  gap: 4%;
+  background: var(--coupon-blank);
+}
+
+.tumbler {
+  width: 62%;
+}
+
+.free {
+  font-size: calc(25cqi / var(--columns));
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 85%;
+}
+
+/* Bigger than its box, as a real stamp would be. The ink darkens what is
+   printed underneath, and a speckled mask leaves dry patches. */
+.stamp {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 108%;
+  aspect-ratio: 1;
   color: var(--stamp);
-  border: 3px solid currentColor;
-  border-radius: inherit;
-  transform: rotate(var(--tilt));
+  mix-blend-mode: multiply;
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--turn));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 0 0 -1.250'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") var(--wear) / 180px;
 }
 
-.mark::before {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border: 1px solid currentColor;
-  border-radius: inherit;
+.stamp svg {
+  display: block;
+  width: 100%;
 }
 
-.mark svg {
-  width: 58%;
-  height: 58%;
-}
-
-.slot[data-new] .mark {
-  animation: slam var(--stamp-slam) ease-in both;
-}
-
-/* Ink bleed, starting as the stamp lands. */
-.slot[data-new]::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border: 4px solid var(--stamp);
-  border-radius: inherit;
+/* Hide what is printed underneath, so the date stays readable. */
+.box:has(.stamp) > :not(.stamp) {
   opacity: 0;
-  pointer-events: none;
-  animation: bleed 420ms ease-out calc(var(--stamp-slam) * 0.6);
+}
+
+.stamp[data-new] {
+  animation: slam var(--stamp-slam) cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+
+.box:has(.stamp[data-new]) > :not(.stamp) {
+  animation: covered 1ms calc(var(--stamp-slam) * 0.7) backwards;
+}
+
+.coupon[data-new] {
+  animation: thud 140ms calc(var(--stamp-slam) * 0.7) ease-out;
 }
 
 @keyframes slam {
   0% {
     opacity: 0;
-    transform: scale(1.4) rotate(calc(var(--tilt) * -1));
+    scale: 1.9;
   }
-  60% {
+  35% {
+    opacity: 0.7;
+  }
+  70% {
     opacity: 1;
-    transform: scale(0.96) rotate(var(--tilt));
-  }
-  100% {
-    transform: scale(1) rotate(var(--tilt));
+    scale: 0.95;
   }
 }
 
-@keyframes bleed {
+@keyframes covered {
   from {
-    opacity: 0.4;
-    transform: scale(1);
+    opacity: 1;
   }
-  to {
-    opacity: 0;
-    transform: scale(1.35);
+}
+
+/* The counter takes the hit. */
+@keyframes thud {
+  40% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp[data-new] {
+    animation: fade 200ms ease-out;
+  }
+  .coupon[data-new],
+  .box:has(.stamp[data-new]) > :not(.stamp) {
+    animation: none;
   }
 }
 
 @keyframes fade {
   from {
     opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slot[data-new] .mark {
-    animation: fade 220ms ease-out;
-  }
-  .slot[data-new]::after {
-    animation: none;
   }
 }

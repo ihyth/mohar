@@ -1,6 +1,6 @@
 /* All design tokens. Components use these; no raw hex elsewhere.
-   Theme follows the surface: owner and guest pages light, staff pages dark.
-   Set data-theme on <html> or on any wrapper. */
+   The look: a coffee coupon on a steel counter, stamped in violet pad ink.
+   Theme follows the surface: owner and guest pages light, staff pages dark. */
 :root {
   --space-1: 4px;
   --space-2: 8px;
@@ -11,46 +11,39 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  --radius-input: 6px;
-  --radius-card: 12px;
-  --radius-sheet: 20px;
-  --radius-full: 999px;
-
+  --font: var(--font-anek), system-ui, sans-serif;
   --fast: 120ms ease-out;
-  --base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --stamp-slam: 380ms;
+  --stamp-slam: 320ms;
 
-  --font-display: var(--font-young-serif), Georgia, serif;
-  --font-ui: var(--font-hanken), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  /* The coupon is a paper object, so it looks the same in both themes.
+     --coupon is the cafe's colour; set it on the card. */
+  --coupon: #f6afbc;
+  --coupon-yellow: #f7d046;
+  --coupon-blue: #a8cdf0;
+  --coupon-blank: #fffafa;
+  --print: #0e3b2e;
+  --stamp: #4b2ba8;
 }
 
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --paper: #f6f0e4;
-  --paper-raised: #fffbf3;
-  --ink: #1e1915;
-  --ink-muted: #6e6259;
-  --rule: #e2d7c5;
-  --coffee: #6b3f26;
-  --turmeric: #e5a019; /* never as text on paper; on coffee, large text only (3.9:1) */
-  --on-turmeric: #1e1915;
-  --stamp: #b83a26;
-  --leaf: #2e7a4e;
-  --shadow: 0 1px 0 var(--rule), 0 8px 24px rgb(30 25 21 / 0.08);
+  --counter: #cdd5d6;
+  --counter-raised: #e3e8e8;
+  --text: #0e3b2e;
+  --text-muted: #35544a;
+  --rule: #93a5a3;
+  --action: #4b2ba8;
+  --on-action: #ffffff;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --paper: #16120f;
-  --paper-raised: #211b17;
-  --ink: #f3eadb;
-  --ink-muted: #a89b8f;
-  --rule: #3a302a;
-  --coffee: #c08a63;
-  --turmeric: #f0b53a;
-  --stamp: #e0634c;
-  --leaf: #5dbb86;
-  --shadow: 0 1px 0 var(--rule), 0 8px 24px rgb(30 25 21 / 0.08);
+  --counter: #0b2d23;
+  --counter-raised: #143c30;
+  --text: #f1f6f2;
+  --text-muted: #a9c4b9;
+  --rule: #3c6556;
+  --action: #c6b6ff;
+  --on-action: #22105f;
 }

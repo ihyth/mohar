@@ -1,78 +1,65 @@
 .page {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  justify-content: center;
+  grid-template-columns: minmax(0, 440px);
   min-height: 100dvh;
-  padding: var(--space-5) var(--space-4) var(--space-7);
-  background: var(--paper);
-  color: var(--ink);
+  padding: var(--space-4) var(--space-4) var(--space-7);
+  background: var(--counter);
+  color: var(--text);
 }
 
-.page[data-theme="light"] {
-  background: none; /* let the body's paper grain show */
-}
-
-.column {
+.card {
   display: grid;
   gap: var(--space-4);
-  max-width: 420px;
-  margin: 0 auto;
 }
 
-.count {
-  font: 400 56px/56px var(--font-mono);
-  letter-spacing: -0.04em;
-}
-
-.primary {
-  min-height: 72px;
-  border: 0;
-  border-radius: var(--radius-card);
-  background: var(--turmeric);
-  color: var(--on-turmeric);
-  font-size: 20px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform var(--fast);
-}
-
-.primary:active {
-  transform: scale(0.98);
+.card h1 {
+  min-height: 2em;
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 78%;
 }
 
 .controls {
-  display: grid;
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--rule);
 }
 
 .row {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
+  align-items: center;
 }
 
-.row legend {
-  padding: 0 0 var(--space-1);
-  color: var(--ink-muted);
-  font-size: 14px;
-  line-height: 20px;
+.row span {
+  flex: 0 0 72px;
+  color: var(--text-muted);
 }
 
 .row button {
   min-height: 48px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-full);
-  background: var(--paper-raised);
+  padding: 0 10px;
+  border: 0;
+  background: none;
   cursor: pointer;
 }
 
 .row button[aria-pressed="true"] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  font-weight: 700;
+  text-decoration: underline 3px var(--action);
+  text-underline-offset: 6px;
+}
+
+@media (min-width: 860px) {
+  .page {
+    grid-template-columns: 480px 320px;
+    gap: var(--space-8);
+    padding-top: var(--space-7);
+  }
+  .controls {
+    padding-top: 0;
+    border-top: 0;
+  }
 }

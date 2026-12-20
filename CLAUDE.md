@@ -12,7 +12,9 @@ Next.js App Router, TypeScript strict, Drizzle + Postgres, passkit-generator, Go
 - Never delete a pass only because Apple sent an unregister call.
 - Certificates and keys come from env vars only. Never commit anything in certs/.
 - Design tokens live in styles/tokens.css. No raw hex in components.
-- Fonts: Young Serif (display), Hanken Grotesk (UI), IBM Plex Mono (numbers). Self-hosted.
+- Font: Anek Latin only, self-hosted. Use weight and width (font-stretch) for hierarchy.
+- Look: coffee coupon on a steel counter, violet stamp-pad ink (docs/spec.md, Design). Never go back to
+  cream paper, serif headlines, terracotta, pill buttons or floating rounded cards.
 - Staff screens: min touch target 72px, dark theme default.
 - Money in INR. Copy in plain English, short sentences.
 - Every feature gets a test in tests/ named after its F-number in the spec.
