@@ -15,6 +15,7 @@ export type StaffSession = {
   staffId: string;
   businessId: string;
   name: string;
+  role: "owner" | "staff";
   cafe: string;
   /** Null until they pick one, when the cafe has several. */
   outletId: string | null;
@@ -36,7 +37,7 @@ const usable = (token: string, now: Date) =>
 /** Reads a join link without using it up. */
 export async function readInvite(db: Db, token: string, now = new Date()) {
   const [row] = await db
-    .select({ name: staff.name, cafe: business.name })
+    .select({ name: staff.name, role: staff.role, cafe: business.name })
     .from(staffInvite)
     .innerJoin(staff, eq(staffInvite.staffId, staff.id))
     .innerJoin(business, eq(staff.businessId, business.id))
@@ -45,7 +46,7 @@ export async function readInvite(db: Db, token: string, now = new Date()) {
 }
 
 /** Uses up a join link and signs the person in on this phone. */
-export function join(db: Db, token: string, now = new Date()): Promise<{ token: string; expiresAt: Date } | null> {
+export function join(db: Db, token: string, now = new Date()): Promise<{ token: string; expiresAt: Date; role: "owner" | "staff" } | null> {
   return db.transaction(async (tx) => {
     // One statement, so two taps can't both use the link.
     const [invite] = await tx
@@ -68,7 +69,7 @@ export function join(db: Db, token: string, now = new Date()): Promise<{ token: 
       outletId: outlets.length === 1 ? outlets[0]!.id : null,
       expiresAt,
     });
-    return { token: sessionToken, expiresAt };
+    return { token: sessionToken, expiresAt, role: person.role };
   });
 }
 
@@ -80,6 +81,7 @@ export async function getSession(db: Db, token: string | undefined, now = new Da
       staffId: staff.id,
       businessId: staff.businessId,
       name: staff.name,
+      role: staff.role,
       cafe: business.name,
       outletId: session.outletId,
     })

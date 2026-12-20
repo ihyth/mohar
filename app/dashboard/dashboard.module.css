@@ -1,0 +1,332 @@
+/* The owner's page. White ground so numbers read easily; the red doorstep is the header band. */
+.sheet {
+  --soft: color-mix(in srgb, var(--maroon) 62%, var(--white));
+  --line: color-mix(in srgb, var(--maroon) 14%, var(--white));
+  --quiet: color-mix(in srgb, var(--red) 30%, var(--white));
+  min-height: 100dvh;
+  background: var(--white);
+  color: var(--maroon);
+}
+
+.band {
+  background: var(--red);
+  color: var(--white);
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+.bandIn {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 608px;
+  margin: 0 auto;
+}
+.cafe {
+  font-size: 18px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+.band h1 {
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.scanLink {
+  justify-self: start;
+  display: inline-grid;
+  place-items: center;
+  min-height: 48px;
+  margin-top: var(--space-2);
+  padding: 4px var(--space-4) 0;
+  border-radius: 14px;
+  border: 3px solid var(--white);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform var(--press);
+}
+.scanLink:active {
+  transform: scale(0.97);
+}
+
+.main {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-8);
+}
+
+.sectionTitle,
+.chartTitle {
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 800;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  list-style: none;
+}
+.hero li {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  padding: var(--space-3) 0 0;
+  border-top: 4px solid var(--red);
+}
+.hero b {
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: proportional-nums;
+}
+.hero span {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.range {
+  display: flex;
+  gap: var(--space-2);
+}
+.range a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 4px var(--space-4) 0;
+  border-radius: 14px;
+  border: 3px solid var(--line);
+  color: var(--maroon);
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform var(--press);
+}
+.range a:active {
+  transform: scale(0.97);
+}
+.range a[aria-current="page"] {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+.chart {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.empty,
+.note {
+  font-size: 16px;
+  line-height: 23px;
+  color: var(--soft);
+}
+.note b {
+  color: var(--maroon);
+}
+.headline {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+/* Column charts */
+.readout {
+  min-height: 28px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--soft);
+}
+.readout strong {
+  font-size: 28px;
+  color: var(--maroon);
+  font-variant-numeric: proportional-nums;
+}
+.plotWrap {
+  position: relative;
+  padding-left: var(--space-5);
+}
+.top {
+  position: absolute;
+  left: 0;
+  top: -2px;
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--soft);
+}
+.plot {
+  display: grid;
+  height: 168px;
+  border-top: 1px dashed var(--line);
+  border-bottom: 2px solid var(--line);
+  touch-action: pan-y;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.cell {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.bar {
+  width: 100%;
+  max-width: 24px;
+  margin: 0 1px;
+  background: var(--quiet);
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  animation: grow 420ms var(--ease-out) backwards;
+  transition: background-color 120ms ease-out;
+}
+.bar[data-hot] {
+  background: var(--red);
+}
+.cell[data-on] .bar {
+  background: var(--maroon);
+}
+.ticks {
+  display: grid;
+  margin-left: var(--space-5);
+}
+.tick {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--soft);
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+}
+.tick:not([data-show]) {
+  visibility: hidden;
+}
+
+.numbers summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.numbers table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.numbers th,
+.numbers td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: 500;
+}
+.numbers td {
+  text-align: right;
+  font-weight: 800;
+}
+
+/* Ranked bars */
+.meters {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+}
+.meters li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--space-3);
+  align-items: center;
+}
+.meterName {
+  font-size: 17px;
+  font-weight: 700;
+}
+.meterNum {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: proportional-nums;
+  grid-row: 1;
+  grid-column: 2;
+}
+.meterTrack {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: block;
+  height: 18px;
+}
+.meterFill {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  border-radius: 0 4px 4px 0;
+  transform-origin: left;
+  animation: sweep 480ms var(--ease-out) backwards;
+}
+
+.latest {
+  display: grid;
+  list-style: none;
+}
+.latest li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 700;
+}
+.latest time,
+.latestWho {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--soft);
+}
+.latest time {
+  grid-row: 1;
+  grid-column: 2;
+  text-align: right;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes sweep {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .meterFill {
+    animation: fade 200ms ease-out backwards;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 380px) {
+  .hero b {
+    font-size: 44px;
+  }
+  .band h1 {
+    font-size: 32px;
+  }
+}

@@ -38,7 +38,7 @@ const post = (route: typeof stampRoute, body: object, token?: string) =>
 describe("F1 staff sign-in", () => {
   it("a join link works once, even with two taps at the same moment", async () => {
     const link = await createInvite(db, (await person("Once")).id, now);
-    expect(await readInvite(db, link, now)).toEqual({ name: "Once", cafe: "Test Cafe" });
+    expect(await readInvite(db, link, now)).toEqual({ name: "Once", role: "staff", cafe: "Test Cafe" });
     expect(await readInvite(db, link, now)).not.toBeNull(); // looking doesn't use it up
     const both = await Promise.all([join(db, link, now), join(db, link, now)]);
     expect(both.filter(Boolean)).toHaveLength(1);

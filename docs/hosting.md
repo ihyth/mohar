@@ -47,7 +47,7 @@ The paid plan allows 30 seconds per request by default. It includes 10 million r
 
 ## Before opening accounts
 
-1. Read both free plans' terms on business use. **Not confirmed yet for Cloudflare or Neon.**
+1. Read both free plans' terms on business use. **Done: both allow it. See docs/go-online.md.**
 2. Put a test copy on the free plan. Leave it alone for an hour, open a card, and repeat. Count errors named 1102.
 3. Any such error: move to the $5 plan before the first cafe.
 

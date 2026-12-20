@@ -30,6 +30,8 @@ pnpm stamp:add [serial] [--skip-cooldown] | pnpm stamp:redeem [serial] (need `pn
 
 pnpm staff:link "Name" (one-time join link) | pnpm staff:remove "Name" (signs them out everywhere). Need `pnpm dev`.
 
+pnpm owner:link "Name" (one-time link to the dashboard at /dashboard) | pnpm demo:data (30 days of made-up cards for the test cafe, dev only). Need `pnpm dev`.
+
 pnpm cf:build | pnpm cf:db | pnpm cf:preview (Cloudflare build on this computer, docs/hosting.md)
 
 Dev-only pages: `/dev/poster` (guided try-out: scan, stamp, free coffee, then the staff scanner), `/dev/stamp` (KolamCard).
@@ -45,4 +47,4 @@ Staff scanner done: `/join/<token>`, then `/scan`. Not yet tried on a real phone
 Hosting: Cloudflare works, but plan on its $5 plan, not the free one (docs/hosting.md). Nothing is online yet.
 Apple Wallet waits until the owner buys the developer account. 
 The pilot uses the web card only: no Apple or Google Wallet work until the gate passes (docs/spec.md).
-Before the gate, build only what the pilot needs: hosting, cafe setup. No owner screens.
+Before the gate, build only what the pilot needs: hosting, cafe setup. Owner screen: only the read-only dashboard (`/dashboard`, numbers only).

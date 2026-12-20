@@ -30,7 +30,7 @@ Taken from the product plan PDF (Dec 20, 2026), with corrections. **[changed]** 
 | F11 | Reward and reset | Full card shows Give the reward; redeem resets to 0 and adds a cycle |
 | F12 | Invite becomes a stamp card | First door scan flips the pass to a stamp card with stamp 1 |
 | F13 | Share kit | A5 QR poster PDF; WhatsApp link with preview image |
-| F14 | Owner home | Today: adds, stamps, redemptions. Last 30 days: returning guests |
+| F14 | Owner home **[built, read-only]** | `/dashboard`, opened from a one-time owner link (`pnpm owner:link`). Today: new cards, stamps, free rewards. 7 or 30 days: stamps per day, busy hours (Indian time), where cards get to, who stamped, latest 10. Numbers only, never guest details |
 | F15 | Web card **[added]** | `/p/:serial` shows the card and the same QR for guests without a working wallet |
 
 v1.1: campaign messages (max 1 a week), UPI autopay plans, manager role, referral stamp, Tamil and Hindi.
@@ -123,7 +123,7 @@ Values are in `styles/tokens.css`.
 | 5 | Owner app O1 to O5 **[order changed]** | A friend sets up in under 10 minutes |
 | 6 | Rate limits, error tracking, backups, deploy, phone OTP, billing | Every acceptance test passes |
 
-**Pilot (decided Dec 20, 2026):** web card only. Apple and Google Wallet wait until after the gate. The pilot therefore needs a basic staff scanner, hosting and cafe setup before the gate; owner screens still wait.
+**Pilot (decided Dec 20, 2026):** web card only. Apple and Google Wallet wait until after the gate. The pilot therefore needs a basic staff scanner, hosting and cafe setup before the gate; only the read-only owner dashboard (F14) was added, at the owner's request. Card designer, settings and sign-up still wait.
 
 **Gate (all must hold):** 2 of 3 pilot cafes still stamp in week 4 and pay for the next month; at least 30% of guests asked get the web card; at least 5 other cafes say yes at ₹999/month, or one chain deal.
 

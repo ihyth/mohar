@@ -7,5 +7,6 @@ export async function POST(request: Request) {
   const token = String((await request.formData()).get("token") ?? "");
   const joined = await join(await getDb(), token);
   if (!joined) return seeOther(`/join/${encodeURIComponent(token || "-")}`);
-  return seeOther("/scan", staffCookie(joined.token, joined.expiresAt));
+  // Owners come to see how the cafe is doing; staff come to stamp.
+  return seeOther(joined.role === "owner" ? "/dashboard" : "/scan", staffCookie(joined.token, joined.expiresAt));
 }

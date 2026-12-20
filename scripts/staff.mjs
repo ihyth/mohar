@@ -1,7 +1,8 @@
-// pnpm staff:link "Asha"    pnpm staff:remove "Asha"    Needs `pnpm dev` running.
+// pnpm staff:link "Asha"   pnpm owner:link "Meena"   pnpm staff:remove "Asha"    Needs `pnpm dev` running.
 const [action, ...name] = process.argv.slice(2);
 const form = new FormData();
-form.set("action", action);
+if (action === "owner") form.set("role", "owner");
+form.set("action", action === "owner" ? "link" : action);
 form.set("name", name.filter((a) => a !== "--").join(" "));
 
 const base = process.env.MOHAR_URL ?? "http://localhost:3000";

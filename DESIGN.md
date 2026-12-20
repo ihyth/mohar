@@ -310,6 +310,10 @@ Motion shows something being drawn, dropped, spread or swept.
 
 **The Quiet Counter Rule.** Staff see hundreds of cards a day. On the scanner, cards arrive already drawn. Only the sheet and the new stamp move.
 
+## Owner dashboard charts
+The owner page (`/dashboard`) is the one white page: maroon ink, a red header band. Charts are hand-built, no library.
+One colour per chart. Busy hours colours only the busiest bar in red; the rest are a pale red. Bars are at most 24px wide with 4px rounded tops and a square base. Ranked bars (funnel, staff) are one red, thin, with the number at the end. Axes are quiet; text is maroon, never the bar colour. Every chart has a tap, hover and arrow-key readout and a "Show as numbers" table. Bars grow once; reduced motion is a fade.
+
 ## Do's and Don'ts
 
 ### Do:

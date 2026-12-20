@@ -9,14 +9,15 @@ import { seeOther } from "@/lib/http";
 export async function POST(request: Request) {
   if (process.env.NODE_ENV === "production") return new Response("Not found", { status: 404 });
   const form = await request.formData();
-  const name = String(form.get("name") ?? "").trim() || "Test staff";
+  const role = form.get("role") === "owner" ? "owner" : "staff";
+  const name = String(form.get("name") ?? "").trim() || (role === "owner" ? "Test owner" : "Test scanner");
   const db = await getDb();
   const [cafe] = await db.select({ id: card.businessId }).from(card).where(eq(card.slug, DEMO_SLUG));
   const businessId = cafe!.id;
   let [person] = await db
     .select()
     .from(staff)
-    .where(and(eq(staff.businessId, businessId), eq(staff.name, name), isNull(staff.removedAt)));
+    .where(and(eq(staff.businessId, businessId), eq(staff.name, name), eq(staff.role, role), isNull(staff.removedAt)));
 
   if (form.get("action") === "remove") {
     if (!person) return Response.json({ ok: false, message: `Nobody called ${name} at the test cafe.` });
@@ -24,8 +25,8 @@ export async function POST(request: Request) {
     return Response.json({ ok: true, message: `${name} is removed and signed out everywhere.` });
   }
 
-  person ??= (await db.insert(staff).values({ businessId, name, role: "staff" }).returning())[0];
+  person ??= (await db.insert(staff).values({ businessId, name, role }).returning())[0];
   const path = `/join/${await createInvite(db, person!.id)}`;
   if (form.get("from") === "poster") return seeOther(path);
-  return Response.json({ ok: true, message: `Join link for ${name}. Works once, for 7 days:`, path });
+  return Response.json({ ok: true, message: `${role === "owner" ? "Dashboard link" : "Join link"} for ${name}. Works once, for 7 days:`, path });
 }

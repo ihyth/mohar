@@ -17,6 +17,8 @@
     "cf:db": "node scripts/cf-db.mjs",
     "cf:preview": "wrangler dev --port 8787 --var DATABASE_URL:postgres://postgres@127.0.0.1:54329/postgres",
     "staff:link": "node scripts/staff.mjs link",
+    "owner:link": "node scripts/staff.mjs owner",
+    "demo:data": "node scripts/demo.mjs",
     "staff:remove": "node scripts/staff.mjs remove"
   },
   "dependencies": {
