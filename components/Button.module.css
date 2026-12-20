@@ -1,0 +1,42 @@
+/* The one main action on a screen. */
+.button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 72px;
+  padding: 6px var(--space-5) 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--action);
+  color: var(--on-action);
+  box-shadow: 0 10px 22px -8px rgb(0 0 0 / 0.45);
+  font-size: 25px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    transform var(--press),
+    box-shadow var(--press);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: 0 3px 8px -4px rgb(0 0 0 / 0.5);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover:not(:disabled, :active) {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px -10px rgb(0 0 0 / 0.5);
+  }
+}

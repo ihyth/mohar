@@ -6,11 +6,15 @@
   box-sizing: border-box;
 }
 
+html {
+  background: var(--ground);
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   margin: 0;
-  background: var(--counter);
-  color: var(--text);
-  font: 450 17px/26px var(--font);
+  color: var(--ink);
+  font: 500 18px/27px var(--font);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -18,7 +22,8 @@ h1,
 h2,
 h3,
 p,
-ol {
+ol,
+ul {
   margin: 0;
   padding: 0;
 }
@@ -29,7 +34,12 @@ input {
   color: inherit;
 }
 
+::selection {
+  background: var(--turmeric);
+  color: var(--maroon);
+}
+
 :focus-visible {
-  outline: 3px solid var(--action);
-  outline-offset: 3px;
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
 }

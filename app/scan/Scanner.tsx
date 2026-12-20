@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import button from "@/components/StampButton.module.css";
-import { StampGrid } from "@/components/StampGrid";
+import { useCallback, useEffect, useRef, useState } from "react";
+import button from "@/components/Button.module.css";
+import { KolamCard } from "@/components/KolamCard";
 import type { VisitReply } from "@/lib/auth/handle";
 import type { PassView } from "@/lib/pass/service";
+import { cafeStyle } from "@/lib/colour";
 import { midSentence } from "@/lib/words";
 import type { ScanReply } from "../api/staff/pass/[serial]/route";
 import { createReader, hasTorch, openCamera, setTorch } from "./camera";
@@ -195,7 +196,11 @@ export function Scanner({ staffName, place }: { staffName: string; place: string
 
       {camera !== "refused" && camera !== "missing" && !sheet && (
         <main className={css.aim}>
-          <div className={css.frame} />
+          <div className={css.frame}>
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 10H90C110 10 90 -10 90 10V90C90 110 110 90 90 90H10C-10 90 10 110 10 90V10C10 -10 -10 10 10 10Z" />
+            </svg>
+          </div>
           <p>{camera === "on" ? "Point at the guest’s code" : "Starting the camera"}</p>
         </main>
       )}
@@ -221,10 +226,11 @@ function ResultSheet(props: {
   const view = "view" in sheet ? sheet.view : null;
 
   return (
-    <section className={css.sheet} aria-live="polite" style={view ? ({ "--coupon": view.card.colour } as CSSProperties) : undefined}>
+    <section className={css.sheet} data-step={sheet.step} aria-live="polite">
       {view && (
-        <StampGrid
-          key={sheet.step === "done" ? "done" : "still"}
+        <div className={css.card} style={cafeStyle(view.card.colour)}>
+        <KolamCard
+          slab
           count={view.card.count}
           visits={view.visits}
           justFilled={sheet.step === "done" && sheet.stamped}
@@ -232,6 +238,7 @@ function ResultSheet(props: {
           place={view.card.place}
           reward={view.card.reward}
         />
+        </div>
       )}
 
       {sheet.step === "loading" && <p className={css.note}>Finding the card</p>}

@@ -60,30 +60,25 @@ See `lib/db/schema.ts`. Added to the PDF's tables: `session`, `staff_invite`, `s
 - Staff: POST `/api/stamp`, `/api/redeem`; GET `/api/passes/:serial`
 - Owner: CRUD on `/api/cards`, `/api/outlets`, `/api/invites`, `/api/staff`; GET `/api/stats`
 
-## Design: a coffee coupon on a steel counter **[changed]**
-The PDF's "ink stamp on a cafe ledger" look (cream paper, serif, terracotta) was dropped: it looked generic.
+## Design: a kolam on the doorstep **[changed]**
+Two earlier looks were dropped because they felt generic: cream paper with serif type, and a pink coupon on grey. The full system is in `DESIGN.md`.
 
-1. The stamp is the hero: a real rubber stamp with the cafe's name round the ring and the visit date in the middle. It lands crooked, with patchy ink. Nothing else competes with it.
-2. Counter speed first: staff screens are read at arm's length, in sun, one-handed.
-3. The cafe's brand, not ours, on guest pages.
+1. The stamp is the hero: each visit draws the line round one more dot and drops a heap of powder with the date on it. Nothing else competes with it.
+2. Counter speed first: staff screens are read at arm's length, in sun, one-handed. They barely move.
+3. The cafe's brand, not ours, on guest pages: the whole page is the cafe's colour.
 4. Honest, plain words: "3 more for a free filter coffee".
-5. Works on a ₹8,000 Android phone: pages under 150 KB first load.
+5. Works on a ₹8,000 Android phone: aim for 150 KB first load (the home page is about 230 KB now).
 
 Values are in `styles/tokens.css`.
-- Colour: steel-grey counter, coupon paper (the cafe's colour), bottle-green print, violet stamp ink. Violet is only for stamps and the main button. Dark theme is bottle green; the coupon stays the same.
-- The cafe colour is a paper tint, so it must be light enough for green print and violet ink (4.5:1). The card designer uses a dark brand colour as the print colour instead.
-- Type: Anek Latin only, heavy and narrow for headlines and numbers. Anek Tamil, Kannada and Devanagari match it.
-- Shape: printed boxes and punched edges. No shadows, pills or floating cards. Buttons have 4px corners.
-- Focus: 3px outline in the action colour.
-- The stamp moment: 320 ms slam, the coupon dips as it lands, 30 ms vibration on Android. With reduced motion, fade only.
+- Colour: hibiscus-red ground, white line, turmeric, white and leaf-green powder, maroon print. `lib/colour.ts` works out readable text, line and powder colours from the cafe's one colour.
+- Type: Baloo 2 only, round and heavy.
+- The line is always one thick stroke with a little thickness and shadow. Powder is matte and speckled, never glossy.
+- The stamp moment: the line loops, the powder lands, grains scatter. A full card grows petals. A redeemed card is swept away. With reduced motion, fade only.
 
 ### Components
-- Button: primary, secondary, ghost, danger. Min height 48, scanner 72.
-- StampGrid: the coupon. 6, 8 or 10 numbered boxes; the last shows the reward. Empty, stamped, just stamped, full.
-- RubberStamp: cafe, place and date. Without a date it shows a tumbler.
-- PassPreview: apple, google; invite, active, full.
-- ScanResult: ok, cooldown, wrong-cafe, removed, full. Colour band, one sentence, one action.
-- Field (label always above), StatTile, Toast (4 s), Sheet, EmptyState.
+- Button: one solid colour, presses in slightly. Scanner buttons are at least 72px.
+- KolamCard: 6, 8 or 10 dots in two rows; the last shows the reward. Empty, stamped, just stamped, full, swept.
+- Scanner sheet: dark while deciding, green when stamped, yellow when blocked. One sentence, one action.
 
 ### Wallet artwork
 - Apple: logo 160 x 50 pt, strip 375 x 144 pt with the stamp row baked in (@2x, @3x), background is the cafe colour. Primary field "5 of 8", secondary reward. Back: outlets, terms, remove-card help.
@@ -100,7 +95,7 @@ Values are in `styles/tokens.css`.
 **Staff (PWA, dark)**
 - S1 Join or sign in; cafe and outlet picker if several.
 - S2 Scanner: full-screen camera, outlet and staff name at top, torch bottom-left. **[changed]** No "Type code": codes are 22 characters, too long to type.
-- S3 Result sheet: large StampGrid, state line, one 72px button. Returns to the scanner after 1.5 s. Errors replace the button with one sentence on a red band.
+- S3 Result sheet: large KolamCard, state line, one 72px button. Returns to the scanner after 1.5 s. Errors replace the button with one sentence on a red band.
 
 **Owner (light)**
 - O1 Onboarding: business, outlet, card; ends on Share.
@@ -118,7 +113,7 @@ Values are in `styles/tokens.css`.
 ## Milestones
 | # | Build | Done when |
 |---|---|---|
-| 0 | Scaffold, schema, tokens, StampGrid | `/dev/stamp` shows the stamp animation |
+| 0 | Scaffold, schema, tokens, KolamCard | `/dev/stamp` shows the stamp animation |
 | 1 | One Apple pass and one Google pass, by script | Both cards are on real phones. Then request Google publishing access |
 | 2 | Live updates, retry queue, `stamp:add` CLI, invite flip | Both cards change within 10 s |
 | Gate | Cafe pilot on our own web card, no wallets **[changed]** | See below |

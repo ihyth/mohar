@@ -1,25 +1,32 @@
-/* Shared by the pages a guest sees: one column, coupon first. */
+/* Shared by the pages a guest sees: the whole screen is the cafe's doorstep. */
+.ground {
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--ink);
+}
+
 .page {
   display: grid;
   gap: var(--space-4);
+  align-content: start;
   max-width: 472px;
   margin: 0 auto;
-  padding: var(--space-4) var(--space-4) var(--space-7);
+  padding: var(--space-5) var(--space-4) var(--space-7);
 }
 
 .page h1 {
-  font-size: 44px;
+  font-size: 42px;
   line-height: 1;
   font-weight: 800;
-  font-stretch: 78%;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .page h2 {
   margin-top: var(--space-4);
-  font-size: 24px;
+  font-size: 25px;
   line-height: 28px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .page a {
@@ -29,24 +36,26 @@
 }
 
 .small {
-  font-size: 15px;
-  line-height: 22px;
-  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 23px;
 }
 
-/* The coupon's counterfoil: plain white, so the code scans. */
-.counterfoil {
+/* Plain white, so the code scans on any cafe colour. */
+.code {
   display: grid;
   justify-items: center;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  background: var(--coupon-blank);
-  color: var(--print);
-  font-weight: 600;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-5) var(--space-3);
+  border-radius: 24px;
+  background: var(--white);
+  color: var(--maroon);
+  box-shadow: 0 22px 40px -18px rgb(0 0 0 / 0.55);
+  font-size: 20px;
+  font-weight: 700;
 }
 
-.counterfoil svg {
-  width: min(100%, 232px);
+.code svg {
+  width: min(100%, 236px);
 }
 
 .quiet {
@@ -54,7 +63,7 @@
   padding: 0;
   border: 0;
   background: none;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: underline 2px;
   text-underline-offset: 4px;
   cursor: pointer;
@@ -62,11 +71,57 @@
 
 .outline {
   width: 100%;
-  min-height: 56px;
-  border: 2px solid currentColor;
-  border-radius: 4px;
+  min-height: 60px;
+  padding-top: 5px;
+  border: 3px solid currentColor;
+  border-radius: 16px;
   background: none;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
+  transition: transform var(--press);
+}
+
+.outline:active {
+  transform: scale(0.97);
+}
+
+/* Long text reads better dark on white. */
+.reading {
+  --ground: var(--white);
+  --ink: var(--maroon);
+}
+
+/* First thing a guest sees: the cafe's doorstep, running off both sides of the phone. */
+.welcome {
+  position: relative;
+  overflow: clip;
+}
+
+.welcome > svg {
+  position: relative;
+  left: 50%;
+  height: clamp(190px, 37svh, 380px);
+  margin: 0 0 -8px;
+  translate: -50% 0;
+}
+
+.sign {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  max-width: 472px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-3);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sign strong {
+  font-size: 38px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }

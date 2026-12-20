@@ -1,0 +1,230 @@
+.card {
+  container-type: inline-size;
+  color: var(--ink);
+}
+
+/* Its own patch of doorstep. */
+.card[data-slab] {
+  padding: 18px 10px 6px;
+  border-radius: 18px;
+  background: var(--ground);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  padding: 0 10px;
+}
+
+.cafe {
+  font-size: clamp(26px, 10cqi, 44px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.place {
+  font-size: clamp(15px, 4.6cqi, 20px);
+  font-weight: 600;
+}
+
+.kolam {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* The way the line will go, barely scratched in. */
+.route {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.dot {
+  fill: var(--ink);
+}
+
+.reward circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.line,
+.shade {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  animation: draw 420ms calc(var(--wait) + 90ms) var(--ease-in-out) backwards;
+}
+
+.line {
+  stroke: var(--ink);
+}
+
+/* Rice flour has height, so it throws a thin shadow. */
+.shade {
+  stroke: #000;
+  opacity: 0.22;
+  transform: translateY(3.5px);
+}
+
+.heap {
+  animation: drop 260ms var(--wait) var(--ease-out) backwards;
+}
+
+.powder {
+  fill: var(--powder);
+}
+
+.heapShade {
+  fill: #000;
+  opacity: 0.28;
+}
+
+.date,
+.month {
+  fill: var(--on-powder);
+  /* Plain powder behind the letters: specks there would weaken a white date. */
+  stroke: var(--powder);
+  stroke-width: 9px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  text-anchor: middle;
+  font-weight: 800;
+}
+
+.date {
+  font-size: 29px;
+  letter-spacing: -0.03em;
+}
+
+.month {
+  font-size: 18px;
+}
+
+/* The one that just landed: thrown from above, with grains skidding out. */
+.visit[data-new] .heap {
+  animation: throw 340ms var(--ease-out) backwards;
+}
+
+.visit[data-new] .line,
+.visit[data-new] .shade {
+  animation-duration: 620ms;
+  animation-delay: 160ms;
+}
+
+.grain {
+  fill: var(--powder);
+  opacity: 0;
+  animation: scatter 620ms 60ms var(--ease-out);
+}
+
+.petal {
+  transform-origin: 0 0;
+  animation: open 380ms var(--wait) var(--ease-out) backwards;
+}
+
+.card[data-full] .visit[data-new] ~ .visit,
+.swept {
+  pointer-events: none;
+}
+
+.swept {
+  animation: sweep 620ms var(--ease-in-out) forwards;
+}
+
+.swept * {
+  animation: none !important;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: inherit;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes throw {
+  from {
+    opacity: 0;
+    transform: translateY(-46px) scale(0.7);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.12, 1.06);
+  }
+}
+
+@keyframes scatter {
+  from {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes sweep {
+  from {
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+  to {
+    clip-path: inset(-20% -10% -20% 110%);
+    transform: translateX(26px);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .shade,
+  .heap,
+  .visit[data-new] .heap,
+  .petal {
+    animation: fade 200ms ease backwards;
+  }
+  .grain {
+    display: none;
+  }
+  .swept {
+    animation: fade 200ms ease reverse forwards;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

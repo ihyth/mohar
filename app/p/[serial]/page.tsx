@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
 import css from "@/components/guest.module.css";
 import { QrCode } from "@/components/QrCode";
+import { cafeStyle } from "@/lib/colour";
 import { getDb } from "@/lib/db/client";
 import { googleConfig } from "@/lib/google/wallet";
 import { getPass } from "@/lib/pass/service";
@@ -27,9 +27,10 @@ export default async function WebCard({ params, searchParams }: Props) {
   const walletFailed = (await searchParams).wallet === "failed";
 
   return (
-    <main className={css.page} style={{ "--coupon": view.card.colour } as CSSProperties}>
+    <div className={css.ground} style={cafeStyle(view.card.colour)}>
+    <main className={css.page}>
       <LiveCard initial={view} />
-      <div className={css.counterfoil}>
+      <div className={css.code}>
         <QrCode value={serial} label="QR code for staff to scan" />
         <p>Show this at the counter</p>
       </div>
@@ -44,5 +45,6 @@ export default async function WebCard({ params, searchParams }: Props) {
         <Link href={`/privacy?card=${serial}`}>What we keep, and how to delete it</Link>
       </p>
     </main>
+    </div>
   );
 }

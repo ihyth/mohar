@@ -6,8 +6,8 @@
   grid-template-columns: minmax(0, 440px);
   min-height: 100dvh;
   padding: var(--space-4) var(--space-4) var(--space-7);
-  background: var(--counter);
-  color: var(--text);
+  background: var(--ground);
+  color: var(--ink);
 }
 
 .card {
@@ -20,12 +20,12 @@
   font-size: 44px;
   line-height: 1;
   font-weight: 800;
-  font-stretch: 78%;
+  letter-spacing: -0.03em;
 }
 
 .controls {
   padding-top: var(--space-3);
-  border-top: 2px solid var(--rule);
+  border-top: 2px solid currentColor;
 }
 
 .row {
@@ -35,7 +35,7 @@
 
 .row span {
   flex: 0 0 72px;
-  color: var(--text-muted);
+  color: inherit;
 }
 
 .row button {
@@ -48,7 +48,7 @@
 
 .row button[aria-pressed="true"] {
   font-weight: 700;
-  text-decoration: underline 3px var(--action);
+  text-decoration: underline 3px;
   text-underline-offset: 6px;
 }
 

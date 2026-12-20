@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import css from "@/components/guest.module.css";
 import { QrCode } from "@/components/QrCode";
-import button from "@/components/StampButton.module.css";
+import button from "@/components/Button.module.css";
 import { DEMO_SLUG } from "@/lib/db/seed";
 import { lanAddresses } from "@/lib/dev/lan";
 
@@ -18,7 +18,7 @@ export default async function Poster({ searchParams }: { searchParams: Promise<{
   return (
     <main className={css.page}>
       <h1>Scan to get your card</h1>
-      <div className={css.counterfoil}>
+      <div className={css.code}>
         <QrCode value={url} label={`QR code for ${url}`} />
         <p>{url}</p>
       </div>

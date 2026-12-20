@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T11:56:58.245Z",
+  "title": "Design System: Mohar",
+  "extensions": {
+    "colorMeta": {
+      "red": {
+        "role": "primary",
+        "displayName": "Hibiscus Red",
+        "canonical": "#d21f3c",
+        "tonalRamp": [
+          "oklch(15% 0.094 20.2)",
+          "oklch(27% 0.146 20.2)",
+          "oklch(39% 0.188 20.2)",
+          "oklch(51% 0.209 20.2)",
+          "oklch(62% 0.209 20.2)",
+          "oklch(73% 0.167 20.2)",
+          "oklch(84% 0.104 20.2)",
+          "oklch(95% 0.042 20.2)"
+        ]
+      },
+      "red-light": {
+        "role": "primary",
+        "displayName": "Sunlit Red",
+        "canonical": "#ff5a3c",
+        "tonalRamp": [
+          "oklch(15% 0.093 32.5)",
+          "oklch(27% 0.144 32.5)",
+          "oklch(39% 0.185 32.5)",
+          "oklch(51% 0.206 32.5)",
+          "oklch(62% 0.206 32.5)",
+          "oklch(73% 0.165 32.5)",
+          "oklch(84% 0.103 32.5)",
+          "oklch(95% 0.041 32.5)"
+        ]
+      },
+      "turmeric": {
+        "role": "secondary",
+        "displayName": "Turmeric",
+        "canonical": "#ffb800",
+        "tonalRamp": [
+          "oklch(15% 0.077 80.5)",
+          "oklch(27% 0.120 80.5)",
+          "oklch(39% 0.154 80.5)",
+          "oklch(51% 0.171 80.5)",
+          "oklch(62% 0.171 80.5)",
+          "oklch(73% 0.137 80.5)",
+          "oklch(84% 0.086 80.5)",
+          "oklch(95% 0.034 80.5)"
+        ]
+      },
+      "leaf": {
+        "role": "tertiary",
+        "displayName": "Leaf Green",
+        "canonical": "#087a4c",
+        "tonalRamp": [
+          "oklch(15% 0.053 158.2)",
+          "oklch(27% 0.082 158.2)",
+          "oklch(39% 0.105 158.2)",
+          "oklch(51% 0.117 158.2)",
+          "oklch(62% 0.117 158.2)",
+          "oklch(73% 0.094 158.2)",
+          "oklch(84% 0.058 158.2)",
+          "oklch(95% 0.023 158.2)"
+        ]
+      },
+      "powder-blue": {
+        "role": "tertiary",
+        "displayName": "Powder Blue",
+        "canonical": "#1d4fd8",
+        "tonalRamp": [
+          "oklch(15% 0.097 264.2)",
+          "oklch(27% 0.151 264.2)",
+          "oklch(39% 0.194 264.2)",
+          "oklch(51% 0.216 264.2)",
+          "oklch(62% 0.216 264.2)",
+          "oklch(73% 0.173 264.2)",
+          "oklch(84% 0.108 264.2)",
+          "oklch(95% 0.043 264.2)"
+        ]
+      },
+      "powder-pink": {
+        "role": "tertiary",
+        "displayName": "Powder Pink",
+        "canonical": "#e0245e",
+        "tonalRamp": [
+          "oklch(15% 0.098 10.6)",
+          "oklch(27% 0.153 10.6)",
+          "oklch(39% 0.197 10.6)",
+          "oklch(51% 0.219 10.6)",
+          "oklch(62% 0.219 10.6)",
+          "oklch(73% 0.175 10.6)",
+          "oklch(84% 0.109 10.6)",
+          "oklch(95% 0.044 10.6)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Rice-flour White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0)",
+          "oklch(27% 0.000 0.0)",
+          "oklch(39% 0.000 0.0)",
+          "oklch(51% 0.000 0.0)",
+          "oklch(62% 0.000 0.0)",
+          "oklch(73% 0.000 0.0)",
+          "oklch(84% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      },
+      "maroon": {
+        "role": "neutral",
+        "displayName": "Deep Maroon",
+        "canonical": "#3a0510",
+        "tonalRamp": [
+          "oklch(15% 0.037 14.8)",
+          "oklch(27% 0.057 14.8)",
+          "oklch(39% 0.073 14.8)",
+          "oklch(51% 0.081 14.8)",
+          "oklch(62% 0.081 14.8)",
+          "oklch(73% 0.065 14.8)",
+          "oklch(84% 0.041 14.8)",
+          "oklch(95% 0.016 14.8)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#24040b",
+        "tonalRamp": [
+          "oklch(15% 0.025 10.1)",
+          "oklch(27% 0.040 10.1)",
+          "oklch(39% 0.051 10.1)",
+          "oklch(51% 0.056 10.1)",
+          "oklch(62% 0.056 10.1)",
+          "oklch(73% 0.045 10.1)",
+          "oklch(84% 0.028 10.1)",
+          "oklch(95% 0.011 10.1)"
+        ]
+      },
+      "bezel": {
+        "role": "neutral",
+        "displayName": "Phone Black",
+        "canonical": "#17060a",
+        "tonalRamp": [
+          "oklch(15% 0.015 5.1)",
+          "oklch(27% 0.023 5.1)",
+          "oklch(39% 0.029 5.1)",
+          "oklch(51% 0.032 5.1)",
+          "oklch(62% 0.032 5.1)",
+          "oklch(73% 0.026 5.1)",
+          "oklch(84% 0.016 5.1)",
+          "oklch(95% 0.006 5.1)"
+        ]
+      },
+      "bezel-edge": {
+        "role": "neutral",
+        "displayName": "Phone Edge",
+        "canonical": "#5b3a41",
+        "tonalRamp": [
+          "oklch(15% 0.022 5.6)",
+          "oklch(27% 0.033 5.6)",
+          "oklch(39% 0.043 5.6)",
+          "oklch(51% 0.048 5.6)",
+          "oklch(62% 0.048 5.6)",
+          "oklch(73% 0.038 5.6)",
+          "oklch(84% 0.024 5.6)",
+          "oklch(95% 0.010 5.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The first and last headlines on the home page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Home page sections."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The one heading on a guest or sign-in page."
+      },
+      "staff-message": {
+        "displayName": "Staff message",
+        "purpose": "The result staff read after a stamp."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Headings inside long text."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "What staff read before they press."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "One or two sentences under a home headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Guest small print."
+      },
+      "button-label": {
+        "displayName": "Button label",
+        "purpose": "The main action."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button",
+        "value": "0 10px 22px -8px rgb(0 0 0 / 0.45)",
+        "purpose": "The main button. Drops to `0 3px 8px -4px rgb(0 0 0 / 0.5)` when pressed."
+      },
+      {
+        "name": "home-button",
+        "value": "0 14px 26px -10px rgb(60 0 12 / 0.7)",
+        "purpose": "The home page's WhatsApp button, with a red-brown shadow."
+      },
+      {
+        "name": "qr-panel",
+        "value": "0 22px 40px -18px rgb(0 0 0 / 0.55)",
+        "purpose": "Lifts the white panel off the ground."
+      },
+      {
+        "name": "scanner-sheet",
+        "value": "0 -20px 50px rgb(0 0 0 / 0.5)",
+        "purpose": "Separates the sheet from the camera."
+      },
+      {
+        "name": "card-on-the-scanner",
+        "value": "0 0 0 3px #ffffff, 0 14px 24px -12px rgb(0 0 0 / 0.55)",
+        "purpose": "The white edge keeps a card clear even if its colour matches the sheet."
+      },
+      {
+        "name": "demo-phone",
+        "value": "0 44px 60px -24px rgb(80 30 0 / 0.65)",
+        "purpose": "Only the two phones on the home page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Things that arrive: presses, powder, petals, the sheet."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Lines, the sweep and spreading paint."
+      },
+      {
+        "name": "press",
+        "value": "160ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Buttons shrink to 97%."
+      },
+      {
+        "name": "sheet-rise",
+        "value": "220ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "The scanner sheet comes up."
+      },
+      {
+        "name": "powder-drop",
+        "value": "260ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Saved stamps settle when a card loads, 70ms apart."
+      },
+      {
+        "name": "powder-throw",
+        "value": "340ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "The new stamp lands."
+      },
+      {
+        "name": "petal-open",
+        "value": "380ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "A full card opens its petals."
+      },
+      {
+        "name": "line-draw",
+        "value": "420ms cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Each saved loop on a card. The new stamp and the large kolam take 620ms."
+      },
+      {
+        "name": "sweep",
+        "value": "620ms cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "A used card is swept away."
+      },
+      {
+        "name": "flood",
+        "value": "700ms cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "A picked paint spreads over its section."
+      },
+      {
+        "name": "reduced-fade",
+        "value": "200ms ease",
+        "purpose": "Takes the place of drawing, dropping, sweeping and spreading."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "900px"
+      },
+      {
+        "name": "desktop",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Guest button",
+      "kind": "button",
+      "refersTo": "button-guest",
+      "description": "The one main action on a guest page, shown on red.",
+      "html": "<div class=\"ds-on-red\"><button class=\"ds-btn-guest\">Get my card</button></div>",
+      "css": ".ds-on-red{box-sizing:border-box;padding:24px 16px;background:#d21f3c}.ds-btn-guest{font-family:var(--font,'Baloo 2',system-ui,sans-serif);display:grid;place-items:center;box-sizing:border-box;width:100%;min-height:72px;padding:6px 24px 0;border:0;border-radius:16px;background:#ffffff;color:#d21f3c;box-shadow:0 10px 22px -8px rgb(0 0 0 / .45);font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.01em;cursor:pointer;transition:transform 160ms cubic-bezier(0.23, 1, 0.32, 1),box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1)}.ds-btn-guest:hover{transform:translateY(-2px);box-shadow:0 16px 28px -10px rgb(0 0 0 / .5)}.ds-btn-guest:active{transform:scale(.97);box-shadow:0 3px 8px -4px rgb(0 0 0 / .5)}.ds-btn-guest:focus-visible{outline:3px solid #ffffff;outline-offset:4px}.ds-btn-guest:disabled{opacity:.6;cursor:default}"
+    },
+    {
+      "name": "Staff button",
+      "kind": "button",
+      "refersTo": "button-staff",
+      "description": "The one main action on a staff screen.",
+      "html": "<div class=\"ds-on-night\"><button class=\"ds-btn-staff\">Add stamp</button></div>",
+      "css": ".ds-on-night{box-sizing:border-box;padding:24px 16px;background:#24040b}.ds-btn-staff{font-family:var(--font,'Baloo 2',system-ui,sans-serif);display:grid;place-items:center;box-sizing:border-box;width:100%;min-height:72px;padding:6px 24px 0;border:0;border-radius:16px;background:#ffb800;color:#3a0510;box-shadow:0 10px 22px -8px rgb(0 0 0 / .45);font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.01em;cursor:pointer;transition:transform 160ms cubic-bezier(0.23, 1, 0.32, 1),box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1)}.ds-btn-staff:hover{transform:translateY(-2px);box-shadow:0 16px 28px -10px rgb(0 0 0 / .5)}.ds-btn-staff:active{transform:scale(.97);box-shadow:0 3px 8px -4px rgb(0 0 0 / .5)}.ds-btn-staff:focus-visible{outline:3px solid #ffffff;outline-offset:4px}.ds-btn-staff:disabled{opacity:.6;cursor:default}"
+    },
+    {
+      "name": "Home button",
+      "kind": "button",
+      "refersTo": "button-home",
+      "description": "The WhatsApp action on the home page.",
+      "html": "<div class=\"ds-on-red2\"><button class=\"ds-btn-home\">Message us on WhatsApp</button></div>",
+      "css": ".ds-on-red2{box-sizing:border-box;padding:24px 16px;background:#d21f3c}.ds-btn-home{font-family:var(--font,'Baloo 2',system-ui,sans-serif);display:grid;place-items:center;box-sizing:border-box;width:100%;min-height:72px;padding:6px 24px 0;border:0;border-radius:16px;background:#ffb800;color:#3a0510;box-shadow:0 10px 22px -8px rgb(0 0 0 / .45);font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.01em;cursor:pointer;transition:transform 160ms cubic-bezier(0.23, 1, 0.32, 1),box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1)}.ds-btn-home:hover{transform:translateY(-2px);box-shadow:0 16px 28px -10px rgb(0 0 0 / .5)}.ds-btn-home:active{transform:scale(.97);box-shadow:0 3px 8px -4px rgb(0 0 0 / .5)}.ds-btn-home:focus-visible{outline:3px solid #ffffff;outline-offset:4px}.ds-btn-home:disabled{opacity:.6;cursor:default}.ds-btn-home{width:auto;min-height:64px;padding:6px 28px 0;font-size:23px;letter-spacing:normal;box-shadow:0 14px 26px -10px rgb(60 0 12 / .7)}.ds-btn-home:hover{box-shadow:0 20px 32px -12px rgb(60 0 12 / .75)}.ds-btn-home:active{box-shadow:0 4px 8px -4px rgb(60 0 12 / .7)}"
+    },
+    {
+      "name": "Home link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "The one link at the top of the home page.",
+      "html": "<div class=\"ds-on-red3\"><a class=\"ds-nav-link\" href=\"#try\">See it work</a></div>",
+      "css": ".ds-on-red3{box-sizing:border-box;padding:24px 16px;background:#d21f3c}.ds-nav-link{font-family:var(--font,'Baloo 2',system-ui,sans-serif);display:inline-block;padding:10px 16px 6px;border-radius:12px;background:#3a0510;color:#fff;font-size:18px;line-height:27px;font-weight:700;text-decoration:none}.ds-nav-link:focus-visible{outline:3px solid #fff;outline-offset:4px}"
+    },
+    {
+      "name": "Paint button",
+      "kind": "chip",
+      "description": "Picks a card colour. The chosen one has an outer ring.",
+      "html": "<div class=\"ds-paints\"><button class=\"ds-paint\" aria-pressed=\"true\" style=\"background:#087a4c\">Leaf</button><button class=\"ds-paint\" aria-pressed=\"false\" style=\"background:#0b5f73\">Peacock</button></div>",
+      "css": ".ds-paints{box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px;background:#087a4c}.ds-paint{font-family:var(--font,'Baloo 2',system-ui,sans-serif);min-height:60px;padding:5px 6px 0;border:3px solid #fff;border-radius:14px;color:#fff;font-size:18px;font-weight:700;cursor:pointer;transition:transform 160ms cubic-bezier(0.23, 1, 0.32, 1)}.ds-paint[aria-pressed=true],.ds-paint:focus-visible{outline:3px solid #fff;outline-offset:4px}.ds-paint:active{transform:scale(.96)}"
+    },
+    {
+      "name": "Kolam card",
+      "kind": "card",
+      "refersTo": "kolam-card",
+      "description": "The stamp card: one loop and one heap of powder per visit.",
+      "html": "<div class=\"ds-kolam\"><div class=\"ds-head\"><b>Your cafe</b><span>Your street</span></div><svg viewBox=\"-4 -30 408 260\" role=\"img\" aria-label=\"5 of 8 stamps\"><filter id=\"ds-grain\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".5\" numOctaves=\"2\" seed=\"4\" result=\"n\" /> <feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"9\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"heap\" /> <feTurbulence type=\"fractalNoise\" baseFrequency=\".8\" numOctaves=\"2\" seed=\"9\" result=\"m\" /> <feColorMatrix in=\"m\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -.84\" /> <feComposite in2=\"heap\" operator=\"in\" result=\"dark\" /> <feColorMatrix in=\"m\" values=\"0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 1.9 0 0 -.98\" /> <feComposite in2=\"heap\" operator=\"in\" result=\"light\" /> <feMerge> <feMergeNode in=\"heap\" /> <feMergeNode in=\"dark\" /> <feMergeNode in=\"light\" /> </feMerge></filter><path class=\"ds-route\" d=\"M50 12C75 12 82.3 32.3 100 50C82.3 67.7 67.7 82.3 50 100C32.3 82.3 12 75 12 50C12 25 25 12 50 12Z\"/><path class=\"ds-route\" d=\"M150 12C175 12 182.3 32.3 200 50C182.3 67.7 167.7 82.3 150 100C132.3 82.3 117.7 67.7 100 50C117.7 32.3 125 12 150 12Z\"/><path class=\"ds-route\" d=\"M250 12C275 12 282.3 32.3 300 50C282.3 67.7 267.7 82.3 250 100C232.3 82.3 217.7 67.7 200 50C217.7 32.3 225 12 250 12Z\"/><path class=\"ds-route\" d=\"M350 12C375 12 388 25 388 50C388 75 367.7 82.3 350 100C332.3 82.3 317.7 67.7 300 50C317.7 32.3 325 12 350 12Z\"/><path class=\"ds-route\" d=\"M50 100C67.7 117.7 82.3 132.3 100 150C82.3 167.7 75 188 50 188C25 188 12 175 12 150C12 125 32.3 117.7 50 100Z\"/><path class=\"ds-route\" d=\"M150 100C167.7 117.7 182.3 132.3 200 150C182.3 167.7 175 188 150 188C125 188 117.7 167.7 100 150C117.7 132.3 132.3 117.7 150 100Z\"/><path class=\"ds-route\" d=\"M250 100C267.7 117.7 282.3 132.3 300 150C282.3 167.7 275 188 250 188C225 188 217.7 167.7 200 150C217.7 132.3 232.3 117.7 250 100Z\"/><path class=\"ds-route\" d=\"M350 100C367.7 117.7 388 125 388 150C388 175 375 188 350 188C325 188 317.7 167.7 300 150C317.7 132.3 332.3 117.7 350 100Z\"/><path class=\"ds-shade\" d=\"M50 12C75 12 82.3 32.3 100 50C82.3 67.7 67.7 82.3 50 100C32.3 82.3 12 75 12 50C12 25 25 12 50 12Z\"/><path class=\"ds-line\" d=\"M50 12C75 12 82.3 32.3 100 50C82.3 67.7 67.7 82.3 50 100C32.3 82.3 12 75 12 50C12 25 25 12 50 12Z\"/><g transform=\"translate(50 50)\" filter=\"url(#ds-grain)\"><ellipse cy=\"5\" rx=\"31\" ry=\"29\" fill=\"#000\" opacity=\".28\"/><circle r=\"30\" fill=\"#ffb800\"/></g><g fill=\"#3a0510\" text-anchor=\"middle\" font-weight=\"800\"><text x=\"50\" y=\"54\" font-size=\"29\" letter-spacing=\"-.87\">2</text><text x=\"50\" y=\"70\" font-size=\"18\">Nov</text></g><path class=\"ds-shade\" d=\"M150 12C175 12 182.3 32.3 200 50C182.3 67.7 167.7 82.3 150 100C132.3 82.3 117.7 67.7 100 50C117.7 32.3 125 12 150 12Z\"/><path class=\"ds-line\" d=\"M150 12C175 12 182.3 32.3 200 50C182.3 67.7 167.7 82.3 150 100C132.3 82.3 117.7 67.7 100 50C117.7 32.3 125 12 150 12Z\"/><g transform=\"translate(150 50)\" filter=\"url(#ds-grain)\"><ellipse cy=\"5\" rx=\"31\" ry=\"29\" fill=\"#000\" opacity=\".28\"/><circle r=\"30\" fill=\"#ffffff\"/></g><g fill=\"#3a0510\" text-anchor=\"middle\" font-weight=\"800\"><text x=\"150\" y=\"54\" font-size=\"29\" letter-spacing=\"-.87\">9</text><text x=\"150\" y=\"70\" font-size=\"18\">Nov</text></g><path class=\"ds-shade\" d=\"M250 12C275 12 282.3 32.3 300 50C282.3 67.7 267.7 82.3 250 100C232.3 82.3 217.7 67.7 200 50C217.7 32.3 225 12 250 12Z\"/><path class=\"ds-line\" d=\"M250 12C275 12 282.3 32.3 300 50C282.3 67.7 267.7 82.3 250 100C232.3 82.3 217.7 67.7 200 50C217.7 32.3 225 12 250 12Z\"/><g transform=\"translate(250 50)\" filter=\"url(#ds-grain)\"><ellipse cy=\"5\" rx=\"31\" ry=\"29\" fill=\"#000\" opacity=\".28\"/><circle r=\"30\" fill=\"#087a4c\"/></g><g fill=\"#ffffff\" text-anchor=\"middle\" font-weight=\"800\"><text x=\"250\" y=\"54\" font-size=\"29\" letter-spacing=\"-.87\">15</text><text x=\"250\" y=\"70\" font-size=\"18\">Nov</text></g><path class=\"ds-shade\" d=\"M350 12C375 12 388 25 388 50C388 75 367.7 82.3 350 100C332.3 82.3 317.7 67.7 300 50C317.7 32.3 325 12 350 12Z\"/><path class=\"ds-line\" d=\"M350 12C375 12 388 25 388 50C388 75 367.7 82.3 350 100C332.3 82.3 317.7 67.7 300 50C317.7 32.3 325 12 350 12Z\"/><g transform=\"translate(350 50)\" filter=\"url(#ds-grain)\"><ellipse cy=\"5\" rx=\"31\" ry=\"29\" fill=\"#000\" opacity=\".28\"/><circle r=\"30\" fill=\"#ffb800\"/></g><g fill=\"#3a0510\" text-anchor=\"middle\" font-weight=\"800\"><text x=\"350\" y=\"54\" font-size=\"29\" letter-spacing=\"-.87\">22</text><text x=\"350\" y=\"70\" font-size=\"18\">Nov</text></g><path class=\"ds-shade\" d=\"M50 100C67.7 117.7 82.3 132.3 100 150C82.3 167.7 75 188 50 188C25 188 12 175 12 150C12 125 32.3 117.7 50 100Z\"/><path class=\"ds-line\" d=\"M50 100C67.7 117.7 82.3 132.3 100 150C82.3 167.7 75 188 50 188C25 188 12 175 12 150C12 125 32.3 117.7 50 100Z\"/><g transform=\"translate(50 150)\" filter=\"url(#ds-grain)\"><ellipse cy=\"5\" rx=\"31\" ry=\"29\" fill=\"#000\" opacity=\".28\"/><circle r=\"30\" fill=\"#087a4c\"/></g><g fill=\"#ffffff\" text-anchor=\"middle\" font-weight=\"800\"><text x=\"50\" y=\"154\" font-size=\"29\" letter-spacing=\"-.87\">29</text><text x=\"50\" y=\"170\" font-size=\"18\">Nov</text></g><circle cx=\"150\" cy=\"150\" r=\"7\" fill=\"#fff\"/><circle cx=\"250\" cy=\"150\" r=\"7\" fill=\"#fff\"/><circle cx=\"350\" cy=\"150\" r=\"30\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><svg x=\"332\" y=\"131\" width=\"36\" height=\"36\" viewBox=\"0 0 100 100\" fill=\"#fff\"><rect x=\"27\" y=\"6\" width=\"46\" height=\"6\" rx=\"3\" /> <path d=\"M31 16h38l-.700 7H31.700z\" opacity=\".4\" /> <path d=\"M32 27h36l-3.500 35h-29z\" /> <path d=\"M6 54h22.500l1.200 12h40.600l1.200-12H94v6h-4c-2 19-12 32-26 32H36C22 92 12 79 10 60H6z\" /></svg></svg></div>",
+      "css": ".ds-kolam{font-family:var(--font,'Baloo 2',system-ui,sans-serif);box-sizing:border-box;padding:18px 10px 6px;border-radius:18px;background:#d21f3c;color:#fff}.ds-kolam>svg{display:block;width:100%;overflow:visible}.ds-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 10px;font-size:18px;font-weight:600}.ds-head b{font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.02em}.ds-route{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:1 7;stroke-linecap:round;opacity:.55}.ds-line,.ds-shade{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.ds-shade{stroke:#000;opacity:.22;transform:translateY(3.5px)}"
+    },
+    {
+      "name": "Powder heap",
+      "kind": "custom",
+      "description": "Matte powder in three colours, with specks and a ragged edge.",
+      "html": "<div class=\"ds-heaps\"><svg viewBox=\"0 0 300 100\" aria-hidden=\"true\"><filter id=\"ds-grain\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".5\" numOctaves=\"2\" seed=\"4\" result=\"n\" /> <feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"9\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"heap\" /> <feTurbulence type=\"fractalNoise\" baseFrequency=\".8\" numOctaves=\"2\" seed=\"9\" result=\"m\" /> <feColorMatrix in=\"m\" values=\"0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -.84\" /> <feComposite in2=\"heap\" operator=\"in\" result=\"dark\" /> <feColorMatrix in=\"m\" values=\"0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 1.9 0 0 -.98\" /> <feComposite in2=\"heap\" operator=\"in\" result=\"light\" /> <feMerge> <feMergeNode in=\"heap\" /> <feMergeNode in=\"dark\" /> <feMergeNode in=\"light\" /> </feMerge></filter><g transform=\"translate(50 50)\" filter=\"url(#ds-grain)\"><ellipse cy=\"5\" rx=\"31\" ry=\"29\" fill=\"#000\" opacity=\".28\"/><circle r=\"30\" fill=\"#ffb800\"/></g><g transform=\"translate(150 50)\" filter=\"url(#ds-grain)\"><ellipse cy=\"5\" rx=\"31\" ry=\"29\" fill=\"#000\" opacity=\".28\"/><circle r=\"30\" fill=\"#ffffff\"/></g><g transform=\"translate(250 50)\" filter=\"url(#ds-grain)\"><ellipse cy=\"5\" rx=\"31\" ry=\"29\" fill=\"#000\" opacity=\".28\"/><circle r=\"30\" fill=\"#087a4c\"/></g></svg></div>",
+      "css": ".ds-heaps{background:#d21f3c}.ds-heaps svg{display:block;width:100%}"
+    },
+    {
+      "name": "Stamped sheet",
+      "kind": "custom",
+      "refersTo": "sheet-stamped",
+      "description": "The whole scanner sheet turns green.",
+      "html": "<div class=\"ds-sheet-done\"><p class=\"ds-done\">Stamped. 1 of 8.</p></div>",
+      "css": ".ds-sheet-done{font-family:var(--font,'Baloo 2',system-ui,sans-serif);box-sizing:border-box;display:grid;gap:16px;max-width:520px;padding:16px;border-radius:28px 28px 0 0;background:#087a4c;color:#ffffff;box-shadow:0 -20px 50px rgb(0 0 0 / .5)}.ds-done{margin:24px 0;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.03em}"
+    },
+    {
+      "name": "Blocked sheet",
+      "kind": "custom",
+      "refersTo": "sheet-blocked",
+      "description": "The whole scanner sheet turns yellow.",
+      "html": "<div class=\"ds-sheet-blocked\"><p class=\"ds-blocked\">Already stamped just now.</p><button class=\"ds-btn-next\">Scan next card</button></div>",
+      "css": ".ds-sheet-blocked{font-family:var(--font,'Baloo 2',system-ui,sans-serif);box-sizing:border-box;display:grid;gap:16px;max-width:520px;padding:16px;border-radius:28px 28px 0 0;background:#ffb800;color:#3a0510;box-shadow:0 -20px 50px rgb(0 0 0 / .5)}.ds-blocked{margin:12px 0;font-size:38px;line-height:1;font-weight:800;letter-spacing:-.03em}.ds-btn-next{font-family:var(--font,'Baloo 2',system-ui,sans-serif);display:grid;place-items:center;box-sizing:border-box;width:100%;min-height:72px;padding:6px 24px 0;border:0;border-radius:16px;background:#3a0510;color:#ffffff;box-shadow:0 10px 22px -8px rgb(0 0 0 / .45);font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.01em;cursor:pointer;transition:transform 160ms cubic-bezier(0.23, 1, 0.32, 1),box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1)}.ds-btn-next:hover{transform:translateY(-2px);box-shadow:0 16px 28px -10px rgb(0 0 0 / .5)}.ds-btn-next:active{transform:scale(.97);box-shadow:0 3px 8px -4px rgb(0 0 0 / .5)}.ds-btn-next:focus-visible{outline:3px solid #3a0510;outline-offset:4px}.ds-btn-next:disabled{opacity:.6;cursor:default}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Doorstep Kolam",
+    "overview": "A kolam is drawn at the door each morning: dots first, then one line round them, then coloured powder. Mohar's stamp card works the same way. Each visit draws the line round one more dot and drops a heap of powder there. When the reward is used, the card is swept clean.\n\nThe screen is the doorstep. Colour covers it edge to edge. On it sit a thick white line, rough heaps of powder and big round letters. The line and the heaps look like real material: they have grain and a thin shadow.\n\nThe owner chose this look on 20 December 2026. Two earlier looks were turned down for looking AI-made: cream paper with serif type and terracotta, and a pink coupon on grey with heavy condensed green type. Do not go back to either.",
+    "keyCharacteristics": [
+      "Full-strength colour from edge to edge.",
+      "One thick line that joins dots.",
+      "Matte, grainy powder.",
+      "One round, heavy typeface.",
+      "The cafe's colour leads on guest pages.",
+      "Staff screens are dark, big and nearly still."
+    ],
+    "rules": [
+      {
+        "name": "The One Colour Rule",
+        "body": "A cafe gives one colour. `cafeTheme()` in `lib/colour.ts` works out the rest: the colour becomes the ground; text and line are white or maroon, whichever reads better; then come the first three powders that stand out from the ground, tried in the order turmeric, white, leaf, blue, pink. Each powder gets its own readable date colour. Never pick these by hand.",
+        "section": "colors"
+      },
+      {
+        "name": "The Whole Sheet Answers Rule",
+        "body": "On the scanner, the whole sheet changes colour. Night means staff are still deciding. Leaf means stamped. Turmeric means blocked. Words always say the same thing, so colour is never the only sign.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plain Code Rule",
+        "body": "A QR code is always maroon on plain white, whatever the cafe's colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sits-High Rule",
+        "body": "Baloo's letters sit high in their line. Buttons carry 5 to 6px of extra space on top so the label looks centred. Keep it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rice Flour Rule",
+        "body": "The kolam line has a dark copy of itself 3.5 to 4px below, at 20 to 22% black, or 40% on maroon. This belongs to the drawn line only. Buttons and panels use soft shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Matte Powder Rule",
+        "body": "Powder has a ragged edge, with dark and light specks all through it (`components/Grain.tsx`). Beside the large kolams, a few loose grains miss the heap. No shine, no highlight, no smooth ball.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Line Rule",
+        "body": "Each large kolam is one unbroken line that passes round every dot. A test follows the line and fails if it breaks (`tests/f03-card-design.test.ts`). Draw new shapes with `lib/kolam.ts` and add them to `SHAPES`, so the test covers them. On the stamp card, each visit is its own closed loop that meets the next one.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Quiet Counter Rule",
+        "body": "Staff see hundreds of cards a day. On the scanner, cards arrive already drawn. Only the sheet and the new stamp move.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do fill the screen or section with one strong colour.",
+      "Do let the cafe's colour lead on guest pages, through `cafeStyle()`.",
+      "Do use Baloo 2 for everything, at weight 800 for headings and main buttons.",
+      "Do make every staff target at least 72px tall.",
+      "Do keep QR codes maroon on plain white.",
+      "Do keep long reading text maroon on white, as on the privacy page.",
+      "Do give every new movement a reduced-motion version.",
+      "Do write short, plain English."
+    ],
+    "donts": [
+      "Don't go back to cream paper, serif type and terracotta.",
+      "Don't go back to the pink coupon on grey with condensed green type.",
+      "Don't make powder shiny, smooth or ball-like.",
+      "Don't show stamps as a plain grid of circles. The line must join them.",
+      "Don't break the line in a large kolam.",
+      "Don't put white text on turmeric, or any text on Sunlit Red.",
+      "Don't add decoration or extra motion to staff screens.",
+      "Don't type colour codes into components. Use `styles/tokens.css` or `lib/colour.ts`."
+    ]
+  }
+}

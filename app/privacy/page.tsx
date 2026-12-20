@@ -15,15 +15,15 @@ export default async function Privacy({ searchParams }: Props) {
 
   if (deleted) {
     return (
-      <main className={css.page}>
+      <div className={`${css.ground} ${css.reading}`}><main className={css.page}>
         <h1>Your card is deleted</h1>
         <p>Your stamps and visit dates are gone. To start again, scan the cafe’s poster.</p>
-      </main>
+      </main></div>
     );
   }
 
   return (
-    <main className={css.page}>
+    <div className={`${css.ground} ${css.reading}`}><main className={css.page}>
       <h1>What we keep</h1>
       <p>
         A random card number, the date and place of each stamp, and which staff member gave it. We also note when you got
@@ -57,6 +57,6 @@ export default async function Privacy({ searchParams }: Props) {
       ) : (
         <p>We keep your card until you delete it. Open your card and follow the link at the bottom.</p>
       )}
-    </main>
+    </main></div>
   );
 }

@@ -1,15 +1,15 @@
 .plain {
   min-height: 100dvh;
-  background: var(--counter);
-  color: var(--text);
+  background: var(--ground);
+  color: var(--ink);
 }
 
 .screen {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: var(--counter);
-  color: var(--text);
+  background: var(--ground);
+  color: var(--ink);
 }
 
 .video {
@@ -26,7 +26,7 @@
   display: flex;
   justify-content: space-between;
   padding: calc(env(safe-area-inset-top) + var(--space-3)) var(--space-4) var(--space-3);
-  background: var(--counter);
+  background: var(--ground);
 }
 
 .aim {
@@ -35,16 +35,27 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: var(--space-5);
+  gap: calc(min(72vw, 48dvh) * 0.125 + var(--space-4));
   text-align: center;
 }
 
-/* The shadow dims everything outside the frame. */
+/* One kolam line, looped at each corner. The shadow dims everything outside it. */
 .frame {
   width: min(72vw, 48dvh);
   aspect-ratio: 1;
-  border: 6px solid var(--coupon);
-  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--counter) 62%, transparent);
+  border-radius: 4px;
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--ground) 66%, transparent);
+}
+
+.frame svg {
+  display: block;
+  width: 125%;
+  margin: -12.5%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
 }
 
 .aim p {
@@ -62,9 +73,9 @@
   min-width: 112px;
   min-height: 72px;
   padding: 0 var(--space-4);
-  border: 2px solid currentColor;
-  border-radius: 4px;
-  background: var(--counter);
+  border: 3px solid currentColor;
+  border-radius: 16px;
+  background: var(--ground);
   font-size: 20px;
   font-weight: 700;
 }
@@ -76,14 +87,14 @@
   align-content: center;
   gap: var(--space-4);
   padding: var(--space-4);
-  background: var(--counter);
+  background: var(--ground);
 }
 
 .trouble h1 {
   font-size: 44px;
   line-height: 1;
   font-weight: 800;
-  font-stretch: 78%;
+  letter-spacing: -0.03em;
 }
 
 .sheet {
@@ -97,8 +108,32 @@
   margin: 0 auto;
   padding: var(--space-4) var(--space-4) calc(env(safe-area-inset-bottom) + var(--space-4));
   overflow-y: auto;
-  background: var(--counter);
-  animation: rise 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 28px 28px 0 0;
+  background: var(--ground);
+  box-shadow: 0 -20px 50px rgb(0 0 0 / 0.5);
+  animation: rise 220ms var(--ease-out);
+  transition: background-color 160ms ease;
+}
+
+/* The whole sheet answers, so staff can read it without reading. */
+.sheet[data-step="done"] {
+  background: var(--leaf);
+}
+
+.sheet[data-step="blocked"] {
+  background: var(--turmeric);
+  color: var(--ink);
+  --ink: var(--maroon);
+  --action: var(--maroon);
+  --on-action: var(--white);
+}
+
+/* A cafe may share the sheet's colour, so the card always has an edge. */
+.card {
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 3px var(--white),
+    0 14px 24px -12px rgb(0 0 0 / 0.55);
 }
 
 .note {
@@ -107,7 +142,12 @@
   font-weight: 600;
 }
 
-/* Same height as the button and cancel it replaces, so the coupon doesn't jump. */
+/* Cards arrive already drawn here: staff see hundreds a day. Only the new stamp moves. */
+.card :global(svg) :is(path, g):not([data-new] *) {
+  animation: none;
+}
+
+/* Same height as the button and cancel it replaces, so the card doesn't jump. */
 .done {
   display: grid;
   align-content: center;
@@ -115,16 +155,16 @@
   font-size: 44px;
   line-height: 1;
   font-weight: 800;
-  font-stretch: 78%;
+  letter-spacing: -0.03em;
 }
 
 .blocked {
-  padding: var(--space-4);
-  background: var(--alert);
-  color: var(--on-alert);
-  font-size: 28px;
-  line-height: 32px;
-  font-weight: 700;
+  padding-block: var(--space-3);
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .cancel {

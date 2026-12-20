@@ -15,8 +15,8 @@ export async function seed(db: Db) {
       businessId,
       slug: DEMO_SLUG,
       title: "Test Cafe stamp card",
-      brandColour: "#f6afbc",
-      textColour: "#0e3b2e",
+      brandColour: "#d21f3c",
+      textColour: "#ffffff",
       rewardText: "Free filter coffee",
     });
   });

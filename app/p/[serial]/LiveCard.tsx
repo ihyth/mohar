@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { StampGrid } from "@/components/StampGrid";
+import { KolamCard } from "@/components/KolamCard";
 import type { PassView } from "@/lib/pass/service";
 import { midSentence } from "@/lib/words";
 
@@ -10,12 +10,11 @@ const CHECK_EVERY = 3000;
 const PAUSE_AFTER = 3 * 60_000;
 const total = (v: PassView) => v.cycles * v.card.count + v.visits.length;
 
-/** The coupon. Asks for changes while the page is on screen, and slams new stamps. */
+/** The card. Asks for changes while the page is on screen, and drops powder on new stamps. */
 export function LiveCard({ initial }: { initial: PassView }) {
-  const [{ view, event, plays }, setState] = useState({
+  const [{ view, event }, setState] = useState({
     view: initial,
     event: "none" as "none" | "stamped" | "redeemed",
-    plays: 0,
   });
 
   useEffect(() => {
@@ -37,12 +36,12 @@ export function LiveCard({ initial }: { initial: PassView }) {
           if (!stopped) {
             setState((old) => {
               if (next.cycles > old.view.cycles && next.visits.length === 0) {
-                return { view: next, event: "redeemed", plays: old.plays };
+                return { view: next, event: "redeemed" };
               }
               if (total(next) <= total(old.view)) return old;
               lastTouch = Date.now();
               navigator.vibrate?.(30);
-              return { view: next, event: "stamped", plays: old.plays + 1 };
+              return { view: next, event: "stamped" };
             });
           }
         }
@@ -78,8 +77,7 @@ export function LiveCard({ initial }: { initial: PassView }) {
   const reward = midSentence(card.reward);
   return (
     <>
-      <StampGrid
-        key={plays}
+      <KolamCard
         count={card.count}
         visits={visits}
         justFilled={event === "stamped"}

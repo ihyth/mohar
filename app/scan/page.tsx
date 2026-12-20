@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import guest from "@/components/guest.module.css";
-import button from "@/components/StampButton.module.css";
+import button from "@/components/Button.module.css";
 import { getSession } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
 import { STAFF_COOKIE } from "@/lib/http";

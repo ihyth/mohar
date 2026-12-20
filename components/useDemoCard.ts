@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { StampCount } from "./StampGrid";
+import type { StampCount } from "./KolamCard";
 
 const PAST = ["2 Nov", "9 Nov", "15 Nov", "22 Nov", "29 Nov", "4 Dec", "8 Dec", "13 Dec", "16 Dec", "18 Dec"];
 const today = () =>
@@ -11,7 +11,6 @@ const today = () =>
 export function useDemoCard(initialCount: StampCount, initialStamps: number) {
   const [count, setCount] = useState(initialCount);
   const [visits, setVisits] = useState(PAST.slice(0, initialStamps));
-  const [plays, setPlays] = useState(0);
   const [justFilled, setJustFilled] = useState(false);
   const full = visits.length >= count;
 
@@ -35,11 +34,8 @@ export function useDemoCard(initialCount: StampCount, initialStamps: number) {
       if (full) return show(0);
       setVisits([...visits, today()]);
       setJustFilled(true);
-      setPlays(plays + 1);
       navigator.vibrate?.(30); // Android only; iPhone browsers ignore it
     },
-    /** Pass as `key` so the slam replays on every stamp. */
-    playKey: plays,
     justFilled,
   };
 }

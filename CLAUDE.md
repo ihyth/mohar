@@ -12,9 +12,9 @@ Next.js App Router, TypeScript strict, Drizzle + Postgres, passkit-generator, Go
 - Never delete a pass only because Apple sent an unregister call.
 - Certificates and keys come from env vars only. Never commit anything in certs/.
 - Design tokens live in styles/tokens.css. No raw hex in components.
-- Font: Anek Latin only, self-hosted. Use weight and width (font-stretch) for hierarchy.
-- Look: coffee coupon on a steel counter, violet stamp-pad ink (docs/spec.md, Design). Never go back to
-  cream paper, serif headlines, terracotta, pill buttons or floating rounded cards.
+- Font: Baloo 2 only, self-hosted.
+- Look: a kolam on a red doorstep (DESIGN.md; docs/spec.md, Design). The cafe's colour goes through lib/colour.ts.
+  Never go back to cream paper, serif headlines, terracotta, pink coupons or glossy balls.
 - Staff screens: min touch target 72px, dark theme default.
 - Money in INR. Copy in plain English, short sentences.
 - In production each request opens its own database connection (Cloudflare can't share them). Always use `getDb()`.
@@ -32,9 +32,11 @@ pnpm staff:link "Name" (one-time join link) | pnpm staff:remove "Name" (signs th
 
 pnpm cf:build | pnpm cf:db | pnpm cf:preview (Cloudflare build on this computer, docs/hosting.md)
 
-Dev-only pages: `/dev/poster` (QR poster, stamp buttons, staff join link), `/dev/stamp` (StampGrid).
+Dev-only pages: `/dev/poster` (QR poster, stamp buttons, staff join link), `/dev/stamp` (KolamCard).
 Without DATABASE_URL, dev saves to `.data/` (PGlite, one program at a time). Delete it to start fresh.
 If new pages give 404 in dev, restart `pnpm dev`.
+
+The home page's WhatsApp button needs `WHATSAPP_NUMBER` when the site is built.
 
 ## Status
 Milestone 0 done, plus the guest card without Apple Wallet (docs/plan-guest-card.md, with known gaps).

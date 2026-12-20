@@ -15,3 +15,6 @@ certs/
 .open-next/
 .wrangler/
 .dev.vars*
+# Design-review screenshots and question pages
+.impeccable/review/
+.impeccable/questions/

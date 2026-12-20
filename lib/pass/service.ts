@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { and, asc, desc, eq } from "drizzle-orm";
 import type { Db } from "../db/client";
 import { business, card, consentLog, outlet, pass, visit } from "../db/schema";
-import type { StampCount } from "@/components/StampGrid";
+import type { StampCount } from "@/components/KolamCard";
 
 /** Change this whenever the wording on the guest page or /privacy changes. */
 export const NOTICE_VERSION = "2026-12-20";

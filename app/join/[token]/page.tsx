@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import css from "@/components/guest.module.css";
-import button from "@/components/StampButton.module.css";
+import button from "@/components/Button.module.css";
 import { readInvite } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
 

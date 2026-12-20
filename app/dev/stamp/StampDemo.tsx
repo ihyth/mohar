@@ -1,25 +1,23 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
-import button from "@/components/StampButton.module.css";
-import { StampGrid } from "@/components/StampGrid";
+import { useState } from "react";
+import button from "@/components/Button.module.css";
+import { KolamCard } from "@/components/KolamCard";
+import { cafeStyle } from "@/lib/colour";
 import { useDemoCard } from "@/components/useDemoCard";
 import css from "./demo.module.css";
 
-const PAPERS = { pink: "--coupon", yellow: "--coupon-yellow", blue: "--coupon-blue" } as const;
-type Paper = keyof typeof PAPERS;
+const PAINTS = { red: "#d21f3c", marigold: "#ffb71c", rose: "#f6afbc", peacock: "#0b5f73" } as const;
+type Paint = keyof typeof PAINTS;
 
 export function StampDemo() {
   const card = useDemoCard(8, 4);
-  const [paper, setPaper] = useState<Paper>("pink");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const tint = paper === "pink" ? {} : { "--coupon": `var(${PAPERS[paper]})` };
+  const [paint, setPaint] = useState<Paint>("red");
 
   return (
-    <div data-theme={theme} className={css.page}>
-      <main className={css.card} style={tint as CSSProperties}>
-        <StampGrid
-          key={card.playKey}
+    <div className={css.page} style={cafeStyle(PAINTS[paint])}>
+      <main className={css.card}>
+        <KolamCard
           count={card.count}
           visits={card.visits}
           justFilled={card.justFilled}
@@ -34,9 +32,8 @@ export function StampDemo() {
       </main>
 
       <aside className={css.controls} aria-label="Test controls">
-        <Choice label="Boxes" options={[6, 8, 10] as const} value={card.count} onChange={card.resize} />
-        <Choice label="Paper" options={Object.keys(PAPERS) as Paper[]} value={paper} onChange={setPaper} />
-        <Choice label="Theme" options={["light", "dark"] as const} value={theme} onChange={setTheme} />
+        <Choice label="Dots" options={[6, 8, 10] as const} value={card.count} onChange={card.resize} />
+        <Choice label="Paint" options={Object.keys(PAINTS) as Paint[]} value={paint} onChange={setPaint} />
         <div className={css.row}>
           <span>Jump to</span>
           <button type="button" onClick={() => card.show(0)}>Empty</button>

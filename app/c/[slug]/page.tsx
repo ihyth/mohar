@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import type { CSSProperties } from "react";
 import css from "@/components/guest.module.css";
-import button from "@/components/StampButton.module.css";
-import { StampGrid } from "@/components/StampGrid";
+import button from "@/components/Button.module.css";
+import { Doorstep } from "@/components/Doorstep";
+import { cafeStyle } from "@/lib/colour";
 import { getDb } from "@/lib/db/client";
 import { cardCookieName } from "@/lib/http";
 import { getCard, getPass } from "@/lib/pass/service";
@@ -29,8 +29,15 @@ export default async function CardLanding({ params }: Props) {
   if (saved && (await getPass(db, saved))?.card.slug === slug) redirect(`/p/${saved}`);
 
   return (
-    <main className={css.page} style={{ "--coupon": card.colour } as CSSProperties}>
-      <StampGrid count={card.count} visits={[]} cafe={card.cafe} place={card.place} reward={card.reward} />
+    <div className={css.ground} style={cafeStyle(card.colour)}>
+    <header className={css.welcome}>
+      <div className={css.sign}>
+        <strong>{card.cafe}</strong>
+        <span>{card.place}</span>
+      </div>
+      <Doorstep shape="small" />
+    </header>
+    <main className={css.page}>
       <h1>
         Collect {card.count} stamps, get a {midSentence(card.reward)}
       </h1>
@@ -43,5 +50,6 @@ export default async function CardLanding({ params }: Props) {
         <button className={button.button}>Get my card</button>
       </form>
     </main>
+    </div>
   );
 }
