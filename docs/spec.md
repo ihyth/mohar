@@ -121,12 +121,14 @@ Values are in `styles/tokens.css`.
 | 0 | Scaffold, schema, tokens, StampGrid | `/dev/stamp` shows the stamp animation |
 | 1 | One Apple pass and one Google pass, by script | Both cards are on real phones. Then request Google publishing access |
 | 2 | Live updates, retry queue, `stamp:add` CLI, invite flip | Both cards change within 10 s |
-| Gate | Cafe pilot on an existing tool | See below |
+| Gate | Cafe pilot on our own web card, no wallets **[changed]** | See below |
 | 3 | Staff scanner S1 to S3 | Scan to stamp in under 5 s |
 | 4 | Guest pages G1 to G4, web card **[order changed]** | A stranger adds a card unaided |
 | 5 | Owner app O1 to O5 **[order changed]** | A friend sets up in under 10 minutes |
 | 6 | Rate limits, error tracking, backups, deploy, phone OTP, billing | Every acceptance test passes |
 
-**Gate (all must hold):** 2 of 3 pilot cafes still stamp in week 4 and pay for the next month; at least 30% of guests asked add the card; at least 5 other cafes say yes at ₹999/month, or one chain deal.
+**Pilot (decided Dec 20, 2026):** web card only. Apple and Google Wallet wait until after the gate. The pilot therefore needs a basic staff scanner, hosting and cafe setup before the gate; owner screens still wait.
+
+**Gate (all must hold):** 2 of 3 pilot cafes still stamp in week 4 and pay for the next month; at least 30% of guests asked get the web card; at least 5 other cafes say yes at ₹999/month, or one chain deal.
 
 Google demo-mode passes show "[TEST ONLY]" and only reach accounts added by hand, so they cannot be used with real cafe guests **[changed]**.

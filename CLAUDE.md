@@ -31,4 +31,6 @@ If new pages give 404 in dev, restart `pnpm dev`.
 
 ## Status
 Milestone 0 done, plus the guest card without Apple Wallet (docs/plan-guest-card.md, with known gaps).
-Apple Wallet waits until the owner buys the developer account. Do not build past Milestone 2 until the cafe pilot passes its gate (docs/spec.md).
+Apple Wallet waits until the owner buys the developer account. 
+The pilot uses the web card only: no Apple or Google Wallet work until the gate passes (docs/spec.md).
+Before the gate, build only what the pilot needs: staff scanner, hosting, cafe setup. No owner screens.
