@@ -20,3 +20,13 @@ export function cardCookie(slug: string, serial: string) {
   const age = serial ? 365 * 24 * 3600 : 0;
   return `${cardCookieName(slug)}=${serial}; Path=/; Max-Age=${age}; HttpOnly; SameSite=Lax${secure}`;
 }
+
+/** False for a form sent by another website. Card pages hide their address, so their Origin can be "null". */
+export function fromOurPage(request: Request) {
+  const site = request.headers.get("sec-fetch-site");
+  if (site) return site === "same-origin";
+  // Browsers leave that header out on plain http, such as a phone testing over Wi-Fi.
+  const origin = request.headers.get("origin");
+  if (!origin || origin === "null") return true;
+  return URL.canParse(origin) && new URL(origin).host === request.headers.get("host");
+}

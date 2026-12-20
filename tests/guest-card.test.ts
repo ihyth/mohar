@@ -2,12 +2,14 @@ import { eq } from "drizzle-orm";
 import { NextRequest } from "next/server";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { POST as deleteCard } from "@/app/api/card/[serial]/delete/route";
+import { POST as keepCard } from "@/app/api/card/[serial]/keep/route";
 import { GET as readCard } from "@/app/api/card/[serial]/route";
 import { POST as getMyCard } from "@/app/api/passes/route";
 import { setDb, type Db } from "@/lib/db/client";
 import { openLocal } from "@/lib/db/local";
 import * as s from "@/lib/db/schema";
 import { NOTICE_VERSION } from "@/lib/pass/service";
+import { saveCardLink } from "@/lib/whatsapp";
 import { recordVisit, type StaffContext } from "@/lib/stamp/service";
 
 let db: Db;
@@ -37,6 +39,8 @@ async function newCard() {
   const response = await claim();
   return response.headers.get("location")!.replace("/p/", "");
 }
+const post = (cookie = "", headers: Record<string, string> = {}) =>
+  new NextRequest("http://x/api", { method: "POST", headers: { host: "x", cookie, ...headers } });
 const params = (serial: string) => ({ params: Promise.resolve({ serial }) });
 const read = async (serial: string) => (await readCard(new Request("http://x"), params(serial))).json();
 
@@ -100,11 +104,52 @@ describe("F11 and F15 the web card", () => {
   });
 });
 
+describe("F6 finding a card again", () => {
+  it("writes a WhatsApp message with the card's link and nobody's number", () => {
+    const link = new URL(saveCardLink("Tea & Co", "https://x.in/p/abc"));
+    expect(link.origin + link.pathname).toBe("https://wa.me/");
+    expect(link.searchParams.get("text")).toBe(
+      "My Tea & Co stamp card. Keep this link to yourself: anyone who has it can use the card. https://x.in/p/abc",
+    );
+  });
+  it("keeps a card on another phone only when asked, and the poster then opens it", async () => {
+    const serial = await newCard();
+    expect((await readCard(new Request("http://x"), params(serial))).headers.get("set-cookie")).toBeNull();
+    const kept = await keepCard(post(), params(serial));
+    expect(kept.headers.get("location")).toBe(`/p/${serial}`);
+    const again = await claim(kept.headers.get("set-cookie")!.split(";")[0]);
+    expect(again.headers.get("location")).toBe(`/p/${serial}`);
+    expect(await db.$count(s.pass)).toBe(1);
+  });
+  it("refuses unknown cards and other websites", async () => {
+    const serial = await newCard();
+    expect((await keepCard(post(), params("nope"))).status).toBe(404);
+    const theirs: Record<string, string>[] = [{ "sec-fetch-site": "cross-site" }, { origin: "https://bad.example" }];
+    for (const from of theirs) {
+      const refused = await keepCard(post("", from), params(serial));
+      expect(refused.status).toBe(403);
+      expect(refused.headers.get("set-cookie")).toBeNull();
+    }
+    const ours: Record<string, string>[] = [
+      { "sec-fetch-site": "same-origin", origin: "null" },
+      { origin: "http://x" },
+      { origin: "null" },
+    ];
+    for (const from of ours)
+      expect((await keepCard(post("", from), params(serial))).status).toBe(303);
+  });
+});
+
 describe("deleting a card", () => {
+  it("leaves a phone's own card alone when a shared one is deleted", async () => {
+    const [mine, shared] = [await newCard(), await newCard()];
+    const response = await deleteCard(post(`card_test-cafe=${mine}`), params(shared));
+    expect(response.headers.get("set-cookie")).toBeNull();
+  });
   it("removes the card, visits and consent, and forgets the cookie", async () => {
     const serial = await newCard();
     await recordVisit(db, "stamp", serial, staff);
-    const response = await deleteCard(new Request("http://x"), params(serial));
+    const response = await deleteCard(post(`card_test-cafe=${serial}`), params(serial));
     expect(response.headers.get("set-cookie")).toContain("Max-Age=0");
     expect(await db.select().from(s.pass).where(eq(s.pass.serial, serial))).toEqual([]);
     expect(await db.$count(s.visit)).toBe(0);

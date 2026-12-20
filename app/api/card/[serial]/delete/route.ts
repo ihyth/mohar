@@ -1,9 +1,10 @@
+import type { NextRequest } from "next/server";
 import { getDb } from "@/lib/db/client";
 import { googleApi, googleConfig, objectId } from "@/lib/google/wallet";
-import { cardCookie, seeOther } from "@/lib/http";
+import { cardCookie, cardCookieName, seeOther } from "@/lib/http";
 import { deletePass, getPass } from "@/lib/pass/service";
 
-export async function POST(_: Request, { params }: { params: Promise<{ serial: string }> }) {
+export async function POST(request: NextRequest, { params }: { params: Promise<{ serial: string }> }) {
   const { serial } = await params;
   const db = await getDb();
   const view = await getPass(db, serial);
@@ -17,5 +18,7 @@ export async function POST(_: Request, { params }: { params: Promise<{ serial: s
     );
   }
   await deletePass(db, serial);
-  return seeOther("/privacy?deleted=1", cardCookie(view.card.slug, ""));
+  // Opened from a shared link, this phone may hold a different card. Leave that one alone.
+  const mine = request.cookies.get(cardCookieName(view.card.slug))?.value === serial;
+  return seeOther("/privacy?deleted=1", mine ? cardCookie(view.card.slug, "") : undefined);
 }

@@ -90,6 +90,7 @@ Values are in `styles/tokens.css`.
 - G1 `/c/:slug`: cafe-colour hero, tilted PassPreview, reward line, one wallet button (other as a text link), consent line, optional name and phone behind "Add my name".
 - G2 `/i/:slug`: same, with event name, date and venue; "Save my invite". Shows the stamp card after the event.
 - G3 Added: stamp lands on "Saved"; "Show this to the staff".
+- Web card, finding it again **[added]**: "Save to my WhatsApp" sends the card link to the guest's own chat. Opening that link on a phone that doesn't have the card asks "Is this your card?" before keeping it. If the phone has another card for the same cafe, "Open my other card" comes first.
 - G4 Privacy and remove: what is stored and how to delete it.
 
 **Staff (PWA, dark)**

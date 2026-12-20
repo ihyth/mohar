@@ -5,7 +5,7 @@ import { business, card, consentLog, outlet, pass, visit } from "../db/schema";
 import type { StampCount } from "@/components/KolamCard";
 
 /** Change this whenever the wording on the guest page or /privacy changes. */
-export const NOTICE_VERSION = "2026-12-20";
+export const NOTICE_VERSION = "2026-12-20.2";
 
 export type CardInfo = {
   id: string;

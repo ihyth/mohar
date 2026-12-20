@@ -35,8 +35,10 @@ export default async function Privacy({ searchParams }: Props) {
       <p>The cafe whose card it is, to count your stamps. Mohar runs the card for them and doesn’t sell the data.</p>
       <h2>On this phone</h2>
       <p>One cookie remembers your card, so scanning the poster again opens it.</p>
+      <h2>Saving it to WhatsApp</h2>
+      <p>The button opens WhatsApp with your card’s link ready to send. You choose who gets it. We don’t see your number or your chats.</p>
       <h2>Who can see your card</h2>
-      <p>Anyone you send its link to. The link shows your stamps and visit dates, so share it with care.</p>
+      <p>Anyone who has its link. They can see your stamps and visit dates, use the card and delete it, so send the link only to yourself.</p>
       <h2>Deleting it</h2>
       {view ? (
         <>
