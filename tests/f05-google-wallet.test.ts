@@ -1,10 +1,11 @@
 import { createVerify, generateKeyPairSync } from "node:crypto";
 import { eq } from "drizzle-orm";
-import { beforeAll, describe, expect, it } from "vitest";
-import { openLocal, type Db } from "@/lib/db/client";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import type { Db } from "@/lib/db/client";
+import { openLocal } from "@/lib/db/local";
 import * as s from "@/lib/db/schema";
 import { sendDueUpdates } from "@/lib/google/updates";
-import { googleConfig, saveToGoogle, saveUrl, type GoogleApi } from "@/lib/google/wallet";
+import { googleApi, googleConfig, saveToGoogle, saveUrl, type GoogleApi } from "@/lib/google/wallet";
 import { claimPass, getPass } from "@/lib/pass/service";
 import { recordVisit } from "@/lib/stamp/service";
 
@@ -28,7 +29,27 @@ beforeAll(async () => {
   serial = (await claimPass(db, "test-cafe"))!;
 });
 
+afterEach(() => vi.unstubAllGlobals());
+
 describe("F5 Google Wallet card", () => {
+  it("signs in once, then sends the card with that token", async () => {
+    const calls: { url: string; init: RequestInit }[] = [];
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+      calls.push({ url, init });
+      return Response.json({ access_token: "abc" });
+    });
+    const api = googleApi(config);
+    expect(await api("POST", "loyaltyClass", {})).toBe(200);
+    await api("PATCH", "loyaltyObject/x", {});
+    expect(calls.map((c) => new URL(c.url).hostname)).toEqual([
+      "oauth2.googleapis.com", "walletobjects.googleapis.com", "walletobjects.googleapis.com",
+    ]);
+    expect(calls[1]!.init.headers).toMatchObject({ Authorization: "Bearer abc" });
+    const [head, body, signature] = (calls[0]!.init.body as URLSearchParams).get("assertion")!.split(".") as [string, string, string];
+    expect(createVerify("RSA-SHA256").update(`${head}.${body}`).verify(keys.publicKey, signature, "base64url")).toBe(true);
+    expect(JSON.parse(Buffer.from(body, "base64url").toString())).toMatchObject({ iss: "test@example.com", aud: calls[0]!.url });
+  });
+
   it("stays off until every key is set", () => {
     expect(googleConfig({})).toBeNull();
     expect(googleConfig({ ...env, GOOGLE_WALLET_LOGO_URL: "" })).toBeNull();

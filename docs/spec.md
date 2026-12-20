@@ -52,7 +52,7 @@ Apple cannot change a pass's style after issue, so an invite is a store card wit
 Redeeming keeps the last stamp time, so a guest cannot redeem and collect a new stamp on the same visit.
 
 ## Data model
-See `lib/db/schema.ts`. Added to the PDF's tables: `session`, `wallet_update`, `card.slug`, `invite.slug`, `staff.email`, `pass.last_stamp_at`, `pass.created_at`.
+See `lib/db/schema.ts`. Added to the PDF's tables: `session`, `staff_invite`, `staff.removed_at`, `wallet_update`, `card.slug`, `invite.slug`, `staff.email`, `pass.last_stamp_at`, `pass.created_at`.
 
 ## API
 - Apple web service (paths fixed by Apple): POST and DELETE `/v1/devices/:device/registrations/:passType/:serial`; GET `/v1/devices/:device/registrations/:passType?passesUpdatedSince=`; GET `/v1/passes/:passType/:serial`; POST `/v1/log`
@@ -99,7 +99,7 @@ Values are in `styles/tokens.css`.
 
 **Staff (PWA, dark)**
 - S1 Join or sign in; cafe and outlet picker if several.
-- S2 Scanner: full-screen camera, outlet and staff name at top, torch bottom-left, "Type code" bottom-right.
+- S2 Scanner: full-screen camera, outlet and staff name at top, torch bottom-left. **[changed]** No "Type code": codes are 22 characters, too long to type.
 - S3 Result sheet: large StampGrid, state line, one 72px button. Returns to the scanner after 1.5 s. Errors replace the button with one sentence on a red band.
 
 **Owner (light)**

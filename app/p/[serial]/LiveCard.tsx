@@ -6,6 +6,8 @@ import type { PassView } from "@/lib/pass/service";
 import { midSentence } from "@/lib/words";
 
 const CHECK_EVERY = 3000;
+/** A forgotten page would keep the database awake, so stop until someone touches it. */
+const PAUSE_AFTER = 3 * 60_000;
 const total = (v: PassView) => v.cycles * v.card.count + v.visits.length;
 
 /** The coupon. Asks for changes while the page is on screen, and slams new stamps. */
@@ -19,10 +21,14 @@ export function LiveCard({ initial }: { initial: PassView }) {
   useEffect(() => {
     let stopped = false;
     let timer: ReturnType<typeof setTimeout>;
+    let paused = false;
+    let lastTouch = Date.now();
 
     async function check() {
       clearTimeout(timer);
       if (stopped || document.hidden) return;
+      paused = Date.now() - lastTouch > PAUSE_AFTER;
+      if (paused) return;
       try {
         const response = await fetch(`/api/card/${initial.serial}`, { cache: "no-store" });
         if (response.status === 404) return location.reload(); // deleted elsewhere
@@ -34,6 +40,7 @@ export function LiveCard({ initial }: { initial: PassView }) {
                 return { view: next, event: "redeemed", plays: old.plays };
               }
               if (total(next) <= total(old.view)) return old;
+              lastTouch = Date.now();
               navigator.vibrate?.(30);
               return { view: next, event: "stamped", plays: old.plays + 1 };
             });
@@ -45,12 +52,25 @@ export function LiveCard({ initial }: { initial: PassView }) {
       if (!stopped) timer = setTimeout(check, CHECK_EVERY);
     }
 
-    document.addEventListener("visibilitychange", check);
-    check();
+    function touched() {
+      lastTouch = Date.now();
+      if (paused) void check();
+    }
+    function shown() {
+      lastTouch = Date.now();
+      void check();
+    }
+
+    document.addEventListener("visibilitychange", shown);
+    addEventListener("pointerdown", touched);
+    addEventListener("scroll", touched, { passive: true });
+    void check();
     return () => {
       stopped = true;
       clearTimeout(timer);
-      document.removeEventListener("visibilitychange", check);
+      document.removeEventListener("visibilitychange", shown);
+      removeEventListener("pointerdown", touched);
+      removeEventListener("scroll", touched);
     };
   }, [initial.serial]);
 

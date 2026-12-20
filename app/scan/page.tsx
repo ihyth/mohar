@@ -20,7 +20,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default async function Scan() {
-  const staff = await getSession(await getDb(), (await cookies()).get(STAFF_COOKIE)?.value);
+  // Read the cookie first: it tells Next.js to build this page per request.
+  const token = (await cookies()).get(STAFF_COOKIE)?.value;
+  const staff = await getSession(await getDb(), token);
   const outlet = staff?.outlets.find((o) => o.id === staff.outletId);
 
   if (staff && outlet) return <Scanner staffName={staff.name} place={outlet.name} />;

@@ -1,42 +1,50 @@
-import { mkdirSync } from "node:fs";
+import { drizzle } from "drizzle-orm/postgres-js";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import { after } from "next/server";
+import postgres from "postgres";
 import * as schema from "./schema";
 
 export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
 
-async function connect(): Promise<Db> {
-  const url = process.env.DATABASE_URL;
-  if (url) {
-    const { drizzle } = await import("drizzle-orm/postgres-js");
-    const { default: postgres } = await import("postgres");
-    return drizzle(postgres(url), { schema });
-  }
-  if (process.env.NODE_ENV === "production") throw new Error("DATABASE_URL is not set. See .env.example.");
-  return openLocal(".data/pglite");
-}
-
-/** Postgres inside Node, for development and tests. One program at a time. */
-export async function openLocal(dir: string): Promise<Db> {
-  const { PGlite } = await import("@electric-sql/pglite");
-  const { drizzle } = await import("drizzle-orm/pglite");
-  const { migrate } = await import("drizzle-orm/pglite/migrator");
-  const { seed } = await import("./seed");
-  if (!dir.startsWith("memory://")) mkdirSync(dir, { recursive: true });
-  const db = drizzle(new PGlite(dir), { schema });
-  await migrate(db, { migrationsFolder: "drizzle" });
-  await seed(db);
-  return db;
-}
-
 // Kept on globalThis because dev reloads modules, and PGlite must open only once.
 const store = globalThis as typeof globalThis & { moharDb?: Promise<Db> };
+const onCloudflare = () => globalThis.navigator?.userAgent === "Cloudflare-Workers";
+const perRequest = new WeakMap<object, Db>();
 
 /** Connects on first use, so builds don't need a database. */
 export function getDb(): Promise<Db> {
+  if (onCloudflare()) return connectForRequest();
   return (store.moharDb ??= connect().catch((error: unknown) => {
     store.moharDb = undefined;
     throw error;
   }));
+}
+
+async function connect(): Promise<Db> {
+  const url = process.env.DATABASE_URL;
+  if (url) return drizzle(postgres(url), { schema });
+  // Bundlers drop this branch from production builds, and PGlite with it.
+  if (process.env.NODE_ENV !== "production") {
+    const { openLocal } = await import("./local");
+    return openLocal(".data/pglite");
+  }
+  throw new Error("DATABASE_URL is not set. See .env.example.");
+}
+
+/** Cloudflare doesn't let requests share a connection: one each, closed after the reply. */
+async function connectForRequest(): Promise<Db> {
+  const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+  const { ctx } = getCloudflareContext();
+  const open = perRequest.get(ctx);
+  if (open) return open;
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error("DATABASE_URL is not set. See .env.example.");
+  // No prepared statements or type lookup: fewer round trips, and safe behind Neon's pooler.
+  const client = postgres(url, { max: 1, prepare: false, fetch_types: false });
+  const db = drizzle(client, { schema });
+  perRequest.set(ctx, db);
+  after(() => client.end({ timeout: 1 }));
+  return db;
 }
 
 /** For tests. */

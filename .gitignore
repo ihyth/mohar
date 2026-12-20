@@ -12,3 +12,6 @@ certs/
 .env*
 !.env.example
 .data/
+.open-next/
+.wrangler/
+.dev.vars*
