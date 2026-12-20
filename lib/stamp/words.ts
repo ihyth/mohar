@@ -9,7 +9,7 @@ export function describe(result: StampResult, action: "stamp" | "redeem"): strin
     case "cooldown":
       return `Already stamped ${agoWords(result.minutesSince)}.`;
     case "full":
-      return "This card is full. Redeem the reward first.";
+      return "This card is full. Give the reward first.";
     case "not-full":
       return `Only ${result.stamps} of ${result.count} stamps so far.`;
     case "wrong-cafe":

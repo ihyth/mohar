@@ -32,7 +32,7 @@ export default async function WebCard({ params, searchParams }: Props) {
       <LiveCard initial={view} />
       <div className={css.code}>
         <QrCode value={serial} label="QR code for staff to scan" />
-        <p>Show this at the counter</p>
+        <p>Show this to the staff. They’ll add your stamp.</p>
       </div>
       {googleConfig() && !isApple && (
         <form action={`/api/card/${serial}/google`} method="post">

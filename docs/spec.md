@@ -10,7 +10,7 @@ Taken from the product plan PDF (Dec 20, 2026), with corrections. **[changed]** 
 
 **Owner:** sign in, add business (name, logo, outlet), design the card, preview, publish, get an A5 QR poster and WhatsApp link. Optionally create an invite. Invite staff.
 
-**Staff:** open the scanner, point at the guest's QR, see "4 of 8 · last visit 6 days ago", tap **Add stamp** or **Redeem reward**. Blocked cases say why: "Already stamped 40 min ago", "Card from another cafe", "Card removed".
+**Staff:** open the scanner, point at the guest's QR, see "4 of 8 · last visit 6 days ago", tap **Add stamp** or **Give the reward**. Blocked cases say why: "Already stamped 40 min ago", "Card from another cafe", "Card removed".
 
 **Guest:** scan the counter QR or tap the link, see card, reward and consent line, add to wallet. At an event the first scan turns the invite into a stamp card with stamp 1. Each visit updates the card. A full card is redeemed and resets to 0 with a cycle count.
 
@@ -27,7 +27,7 @@ Taken from the product plan PDF (Dec 20, 2026), with corrections. **[changed]** 
 | F8 | Stamp with rules | One stamp per pass per 4 hours (owner can set 1 to 24); each logged with staff id |
 | F9 | Live pass update | Stamp shows on both phones within 10 s |
 | F10 | Change message | Lock-screen note reads "N of M stamps" on each update |
-| F11 | Reward and reset | Full card shows Redeem; redeem resets to 0 and adds a cycle |
+| F11 | Reward and reset | Full card shows Give the reward; redeem resets to 0 and adds a cycle |
 | F12 | Invite becomes a stamp card | First door scan flips the pass to a stamp card with stamp 1 |
 | F13 | Share kit | A5 QR poster PDF; WhatsApp link with preview image |
 | F14 | Owner home | Today: adds, stamps, redemptions. Last 30 days: returning guests |
@@ -89,7 +89,7 @@ Values are in `styles/tokens.css`.
 **Guest**
 - G1 `/c/:slug`: cafe-colour hero, tilted PassPreview, reward line, one wallet button (other as a text link), consent line, optional name and phone behind "Add my name".
 - G2 `/i/:slug`: same, with event name, date and venue; "Save my invite". Shows the stamp card after the event.
-- G3 Added: stamp lands on "Saved"; "Show this at the counter".
+- G3 Added: stamp lands on "Saved"; "Show this to the staff".
 - G4 Privacy and remove: what is stored and how to delete it.
 
 **Staff (PWA, dark)**

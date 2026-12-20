@@ -1,0 +1,63 @@
+.play {
+  /* The only yellow block on the page is the thing to press. */
+  --action: var(--turmeric);
+  --on-action: var(--maroon);
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-5) var(--space-7);
+}
+
+.stage {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.say {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 30em;
+}
+
+.say h1 {
+  font-size: clamp(42px, 5.4vw, 72px);
+  line-height: 0.96;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.say p {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+}
+
+.say .hint {
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.code {
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  border-radius: 28px;
+  background: var(--white);
+  color: var(--maroon);
+  box-shadow: 0 22px 40px -18px rgb(0 0 0 / 0.55);
+}
+
+.code svg {
+  width: min(100%, 400px);
+}
+
+@media (min-width: 900px) {
+  .stage {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    min-height: 470px;
+  }
+}

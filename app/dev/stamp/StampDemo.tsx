@@ -27,7 +27,7 @@ export function StampDemo() {
         />
         <h1>{card.full ? "Card full. This coffee is free" : `${card.left} more for a free filter coffee`}</h1>
         <button type="button" className={button.button} onClick={card.press}>
-          {card.full ? "Redeem reward" : "Add stamp"}
+          {card.full ? "Give the free coffee" : "Add stamp"}
         </button>
       </main>
 

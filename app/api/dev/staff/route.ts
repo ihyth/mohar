@@ -26,6 +26,6 @@ export async function POST(request: Request) {
 
   person ??= (await db.insert(staff).values({ businessId, name, role: "staff" }).returning())[0];
   const path = `/join/${await createInvite(db, person!.id)}`;
-  if (form.get("from") === "poster") return seeOther(`/dev/poster?join=${encodeURIComponent(path)}`);
+  if (form.get("from") === "poster") return seeOther(path);
   return Response.json({ ok: true, message: `Join link for ${name}. Works once, for 7 days:`, path });
 }

@@ -6,6 +6,7 @@ import css from "@/components/guest.module.css";
 import button from "@/components/Button.module.css";
 import { Doorstep } from "@/components/Doorstep";
 import { cafeStyle } from "@/lib/colour";
+import { Steps } from "@/components/Steps";
 import { getDb } from "@/lib/db/client";
 import { cardCookieName } from "@/lib/http";
 import { getCard, getPass } from "@/lib/pass/service";
@@ -49,6 +50,8 @@ export default async function CardLanding({ params }: Props) {
         <input type="hidden" name="slug" value={slug} />
         <button className={button.button}>Get my card</button>
       </form>
+      <h2>How it works</h2>
+      <Steps words={["Show your phone", "Get a stamp", `${card.count} stamps: it’s free`]} />
     </main>
     </div>
   );

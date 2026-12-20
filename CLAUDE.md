@@ -32,7 +32,8 @@ pnpm staff:link "Name" (one-time join link) | pnpm staff:remove "Name" (signs th
 
 pnpm cf:build | pnpm cf:db | pnpm cf:preview (Cloudflare build on this computer, docs/hosting.md)
 
-Dev-only pages: `/dev/poster` (QR poster, stamp buttons, staff join link), `/dev/stamp` (KolamCard).
+Dev-only pages: `/dev/poster` (guided try-out: scan, stamp, free coffee, then the staff scanner), `/dev/stamp` (KolamCard).
+In `pnpm dev` there is no wait between stamps (lib/dev/no-wait.ts). `KEEP_WAIT=1` brings it back. Production always waits.
 Without DATABASE_URL, dev saves to `.data/` (PGlite, one program at a time). Delete it to start fresh.
 If new pages give 404 in dev, restart `pnpm dev`.
 

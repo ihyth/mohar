@@ -52,20 +52,19 @@ export function TryIt() {
     <section id="try" className={css.try}>
       <div className={css.tryText}>
         <h2>Go on, stamp one</h2>
-        <p>The small phone is your staff’s. The big one is your guest’s, standing across the counter.</p>
+        <p>The small phone is your staff’s. Press its yellow button and watch your guest’s phone.</p>
       </div>
 
       <div ref={phones} className={css.phones}>
         <div className={css.staffPhone}>
           <div data-theme="dark" className={css.staffScreen}>
             <div className={css.staffTop}>
-              <span>Your street</span>
-              <span>Asha</span>
+              <span>Staff phone</span>
             </div>
             <p>{card.full ? "Card full" : `${card.visits.length} of ${card.count}`}</p>
             <div ref={staff}>
               <button type="button" className={button.button} onClick={() => void press()}>
-                {card.full ? "Redeem reward" : "Add stamp"}
+                {card.full ? "Give the free coffee" : "Add stamp"}
               </button>
             </div>
           </div>

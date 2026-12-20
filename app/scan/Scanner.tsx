@@ -201,7 +201,7 @@ export function Scanner({ staffName, place }: { staffName: string; place: string
               <path d="M50 10H90C110 10 90 -10 90 10V90C90 110 110 90 90 90H10C-10 90 10 110 10 90V10C10 -10 -10 10 10 10Z" />
             </svg>
           </div>
-          <p>{camera === "on" ? "Point at the guest’s code" : "Starting the camera"}</p>
+          <p>{camera === "on" ? "Point at the code on the guest’s phone" : "Starting the camera"}</p>
         </main>
       )}
 
@@ -251,7 +251,7 @@ function ResultSheet(props: {
               : `${sheet.view.visits.length} of ${sheet.view.card.count}, ${sheet.note}`}
           </p>
           <button type="button" className={button.button} disabled={busy} onClick={() => onAct(sheet.view.full ? "redeem" : "stamp")}>
-            {busy ? "Saving" : sheet.view.full ? "Redeem reward" : "Add stamp"}
+            {busy ? "Saving" : sheet.view.full ? "Give the reward" : "Add stamp"}
           </button>
           <button type="button" className={css.cancel} disabled={busy} onClick={onClose}>
             Cancel

@@ -259,7 +259,7 @@ Everything is round, because the line is round. The line is 8 units thick in a g
 ## Components
 
 ### Buttons
-Big, round and solid. One main action per screen.
+Big, round and solid. One main action per screen. A 10-year-old should know what to press: say what to do in the heading, and show other choices only when they are needed.
 - **Shape:** full width, at least 72px tall, 16px corners.
 - **Colour:** On a cafe's ground, the button takes the text colour and its label takes the ground colour (`cafeStyle()`): white with red text on Mohar's red. Turmeric with maroon text on staff screens. Maroon with white text on a blocked sheet.
 - **Home button:** turmeric with maroon text, at least 64px tall, as wide as its label.
@@ -275,7 +275,8 @@ Big, round and solid. One main action per screen.
 - **Visit counts:** plain text, 48px tall. The chosen one fills with the text colour.
 
 ### Cards / Containers
-- **QR panel:** white, 24px corners, code up to 236px wide, with "Show this at the counter" below.
+- **Steps:** three numbered pictures (phone, stamp, coffee). The current step has a turmeric line under it, never a filled box, because a box reads as a button.
+- **QR panel:** white, 24px corners, code up to 236px wide, with "Show this to the staff. They’ll add your stamp." below.
 
 ### Navigation
 - **Home page:** the name Mohar at 34px on the left, and one maroon link on the right.

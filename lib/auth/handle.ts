@@ -1,5 +1,6 @@
 import { after, type NextRequest } from "next/server";
 import { getDb } from "../db/client";
+import { noWait } from "../dev/no-wait";
 import { STAFF_COOKIE } from "../http";
 import { getPass, type PassView } from "../pass/service";
 import { recordVisit, type StampResult } from "../stamp/service";
@@ -17,7 +18,7 @@ export async function handleVisit(request: NextRequest, action: "stamp" | "redee
   const serial = body && typeof body === "object" && "serial" in body ? body.serial : null;
   if (typeof serial !== "string") return new Response("Missing serial", { status: 400 });
 
-  const result = await recordVisit(db, action, serial, { ...staff, outletId: staff.outletId });
+  const result = await recordVisit(db, action, serial, { ...staff, outletId: staff.outletId }, { skipCooldown: noWait() });
   const mine = result.kind !== "wrong-cafe" && result.kind !== "not-found" && result.kind !== "removed";
   const reply: VisitReply = {
     kind: result.kind,

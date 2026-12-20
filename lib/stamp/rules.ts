@@ -26,7 +26,7 @@ export type ScanResult =
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 
-/** What the scanner should show. "ok" means Add stamp, "full" means Redeem reward. */
+/** What the scanner should show. "ok" means Add stamp, "full" means Give the reward. */
 export function checkScan(
   pass: PassSnapshot,
   card: CardRules,

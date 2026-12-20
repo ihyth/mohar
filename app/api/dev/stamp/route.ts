@@ -3,7 +3,6 @@ import { after } from "next/server";
 import { getDb } from "@/lib/db/client";
 import { outlet, pass, staff } from "@/lib/db/schema";
 import { flushGoogleUpdates } from "@/lib/google/updates";
-import { seeOther } from "@/lib/http";
 import { recordVisit } from "@/lib/stamp/service";
 import { describe } from "@/lib/stamp/words";
 
@@ -28,6 +27,5 @@ export async function POST(request: Request) {
   after(() => flushGoogleUpdates().catch((e) => console.error("Google Wallet update failed", e)));
 
   const message = describe(result, action);
-  if (form.get("from") === "poster") return seeOther(`/dev/poster?message=${encodeURIComponent(message)}`);
   return Response.json({ ok: result.kind === "done", message });
 }

@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { getSession } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
+import { noWait } from "@/lib/dev/no-wait";
 import { STAFF_COOKIE } from "@/lib/http";
 import type { PassView } from "@/lib/pass/service";
 import { lookUp } from "@/lib/stamp/service";
@@ -19,8 +20,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const found = await lookUp(db, (await params).serial, staff.businessId, now);
 
   let reply: ScanReply;
-  if (found.kind === "ok" || found.kind === "full") {
-    reply = { kind: found.kind, view: found.view, lastVisit: lastVisitWords(found.lastStampAt, now) };
+  if (found.kind === "ok" || found.kind === "full" || (found.kind === "cooldown" && noWait())) {
+    reply = { kind: found.kind === "full" ? "full" : "ok", view: found.view, lastVisit: lastVisitWords(found.lastStampAt, now) };
   } else if (found.kind === "cooldown" && found.check.kind === "cooldown") {
     reply = { kind: "blocked", message: describe(found.check, "stamp"), view: found.view };
   } else {
