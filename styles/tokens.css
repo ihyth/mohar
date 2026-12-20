@@ -1,0 +1,56 @@
+/* All design tokens. Components use these; no raw hex elsewhere.
+   Theme follows the surface: owner and guest pages light, staff pages dark.
+   Set data-theme on <html> or on any wrapper. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-input: 6px;
+  --radius-card: 12px;
+  --radius-sheet: 20px;
+  --radius-full: 999px;
+
+  --fast: 120ms ease-out;
+  --base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --stamp-slam: 380ms;
+
+  --font-display: var(--font-young-serif), Georgia, serif;
+  --font-ui: var(--font-hanken), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f6f0e4;
+  --paper-raised: #fffbf3;
+  --ink: #1e1915;
+  --ink-muted: #6e6259;
+  --rule: #e2d7c5;
+  --coffee: #6b3f26;
+  --turmeric: #e5a019; /* never as text on paper; on coffee, large text only (3.9:1) */
+  --on-turmeric: #1e1915;
+  --stamp: #b83a26;
+  --leaf: #2e7a4e;
+  --shadow: 0 1px 0 var(--rule), 0 8px 24px rgb(30 25 21 / 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #16120f;
+  --paper-raised: #211b17;
+  --ink: #f3eadb;
+  --ink-muted: #a89b8f;
+  --rule: #3a302a;
+  --coffee: #c08a63;
+  --turmeric: #f0b53a;
+  --stamp: #e0634c;
+  --leaf: #5dbb86;
+  --shadow: 0 1px 0 var(--rule), 0 8px 24px rgb(30 25 21 / 0.08);
+}

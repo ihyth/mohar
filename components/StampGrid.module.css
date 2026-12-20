@@ -1,0 +1,105 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow);
+}
+
+.grid[data-full] {
+  outline: 3px solid var(--turmeric);
+}
+
+.slot {
+  position: relative;
+  aspect-ratio: 1;
+  border: 2px dashed color-mix(in srgb, var(--ink-muted) 55%, transparent);
+  border-radius: var(--radius-full);
+}
+
+.slot[data-filled] {
+  border-color: transparent;
+}
+
+/* Two rings and an icon, like a rubber stamp. */
+.mark {
+  position: absolute;
+  inset: -2px;
+  display: grid;
+  place-items: center;
+  color: var(--stamp);
+  border: 3px solid currentColor;
+  border-radius: inherit;
+  transform: rotate(var(--tilt));
+}
+
+.mark::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+}
+
+.mark svg {
+  width: 58%;
+  height: 58%;
+}
+
+.slot[data-new] .mark {
+  animation: slam var(--stamp-slam) ease-in both;
+}
+
+/* Ink bleed, starting as the stamp lands. */
+.slot[data-new]::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 4px solid var(--stamp);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  animation: bleed 420ms ease-out calc(var(--stamp-slam) * 0.6);
+}
+
+@keyframes slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.4) rotate(calc(var(--tilt) * -1));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96) rotate(var(--tilt));
+  }
+  100% {
+    transform: scale(1) rotate(var(--tilt));
+  }
+}
+
+@keyframes bleed {
+  from {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot[data-new] .mark {
+    animation: fade 220ms ease-out;
+  }
+  .slot[data-new]::after {
+    animation: none;
+  }
+}

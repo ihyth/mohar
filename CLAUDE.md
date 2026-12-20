@@ -1,0 +1,27 @@
+# Mohar
+Wallet-pass stamp cards and invites for Indian cafes. Apple Wallet + Google Wallet. No guest app.
+Full spec: docs/spec.md. Where it differs from the original PDF, docs/spec.md wins.
+
+## Stack
+Next.js App Router, TypeScript strict, Drizzle + Postgres, passkit-generator, Google Wallet REST API, pnpm.
+
+## Rules
+- Pass serials are random 22-char ids. Never put phone numbers or names in a QR or URL.
+- All stamp writes go through lib/stamp/service.ts in one DB transaction. Lock the pass row first,
+  and insert the `wallet_update` rows in the same transaction. Send to the wallets after commit.
+- Never delete a pass only because Apple sent an unregister call.
+- Certificates and keys come from env vars only. Never commit anything in certs/.
+- Design tokens live in styles/tokens.css. No raw hex in components.
+- Fonts: Young Serif (display), Hanken Grotesk (UI), IBM Plex Mono (numbers). Self-hosted.
+- Staff screens: min touch target 72px, dark theme default.
+- Money in INR. Copy in plain English, short sentences.
+- Every feature gets a test in tests/ named after its F-number in the spec.
+- After changing lib/db/schema.ts, run `pnpm db:generate` and commit the migration.
+
+## Commands
+pnpm dev | pnpm test | pnpm typecheck | pnpm build | pnpm db:generate | pnpm db:push (needs DATABASE_URL)
+
+`/dev/stamp` shows the StampGrid test page in dev only.
+
+## Status
+Milestone 0 done. Do not build past Milestone 2 until the cafe pilot passes its gate (docs/spec.md).
