@@ -8,9 +8,9 @@ import { lanAddresses } from "@/lib/dev/lan";
 
 export const metadata = { title: "Test poster" };
 
-export default async function Poster({ searchParams }: { searchParams: Promise<{ message?: string }> }) {
+export default async function Poster({ searchParams }: { searchParams: Promise<{ message?: string; join?: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
-  const { message } = await searchParams;
+  const { message, join } = await searchParams;
   const host = (await headers()).get("host") ?? "localhost:3000";
   const port = host.split(":")[1] ?? "80";
   const url = `http://${lanAddresses()[0] ?? "localhost"}:${port}/c/${DEMO_SLUG}`;
@@ -33,6 +33,17 @@ export default async function Poster({ searchParams }: { searchParams: Promise<{
         <button className={button.button} name="action" value="stamp">Add stamp</button>
         <button className={css.outline} name="action" value="redeem">Redeem reward</button>
       </form>
+
+      <h2>Try the staff scanner</h2>
+      <p>Open a join link on this Mac, then hold the card on your phone up to the Mac’s camera.</p>
+      {join?.startsWith("/join/") ? (
+        <p><a href={join}>Open the join link</a></p>
+      ) : (
+        <form action="/api/dev/staff" method="post">
+          <input type="hidden" name="from" value="poster" />
+          <button className={css.outline} name="action" value="link">Make a join link</button>
+        </form>
+      )}
     </main>
   );
 }

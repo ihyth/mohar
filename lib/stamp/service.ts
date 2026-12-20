@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { Db } from "../db/client";
 import { card, pass, visit, walletUpdate } from "../db/schema";
+import { getPass, type PassView } from "../pass/service";
 import { addStamp, checkScan, redeem, type ScanResult } from "./rules";
 
 export type StaffContext = { staffId: string; businessId: string; outletId: string };
@@ -59,4 +60,18 @@ export function recordVisit(
     }
     return { kind: "done", stamps: after.stamps, count, full: after.state === "full" };
   });
+}
+
+export type LookUp =
+  | { kind: "not-found" | "wrong-cafe" | "removed" }
+  | { kind: "ok" | "full" | "cooldown"; check: ScanResult; view: PassView; lastStampAt: Date | null };
+
+/** What staff see after a scan. Another cafe's card gives away nothing but that. */
+export async function lookUp(db: Db, serial: string, businessId: string, now = new Date()): Promise<LookUp> {
+  const [row] = await db.select({ pass, card }).from(pass).innerJoin(card, eq(pass.cardId, card.id)).where(eq(pass.serial, serial));
+  if (!row) return { kind: "not-found" };
+  const check = checkScan({ ...row.pass, businessId: row.card.businessId }, row.card, businessId, now);
+  if (check.kind === "wrong-cafe" || check.kind === "removed") return { kind: check.kind };
+  const view = await getPass(db, serial);
+  return view ? { kind: check.kind, check, view, lastStampAt: row.pass.lastStampAt } : { kind: "not-found" };
 }

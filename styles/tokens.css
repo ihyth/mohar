@@ -35,6 +35,8 @@
   --rule: #93a5a3;
   --action: #4b2ba8;
   --on-action: #ffffff;
+  --alert: #a8201a;
+  --on-alert: #ffffff;
 }
 
 [data-theme="dark"] {
@@ -46,4 +48,6 @@
   --rule: #3c6556;
   --action: #c6b6ff;
   --on-action: #22105f;
+  --alert: #ff9b85;
+  --on-alert: #3d0b04;
 }

@@ -7,6 +7,13 @@ export function seeOther(path: string, cookie?: string) {
 
 export const cardCookieName = (slug: string) => `card_${slug}`;
 
+export const STAFF_COOKIE = "staff";
+
+export function staffCookie(token: string, expires: Date) {
+  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+  return `${STAFF_COOKIE}=${token}; Path=/; Expires=${expires.toUTCString()}; HttpOnly; SameSite=Lax${secure}`;
+}
+
 /** Remembers the guest's card on this browser. Empty serial forgets it. */
 export function cardCookie(slug: string, serial: string) {
   const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";

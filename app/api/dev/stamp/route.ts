@@ -4,9 +4,10 @@ import { getDb } from "@/lib/db/client";
 import { outlet, pass, staff } from "@/lib/db/schema";
 import { flushGoogleUpdates } from "@/lib/google/updates";
 import { seeOther } from "@/lib/http";
-import { recordVisit, type StampResult } from "@/lib/stamp/service";
+import { recordVisit } from "@/lib/stamp/service";
+import { describe } from "@/lib/stamp/words";
 
-/** Stands in for the staff scanner until Milestone 3. Does not exist in production. */
+/** Stamps from this machine, without the scanner. Does not exist in production. */
 export async function POST(request: Request) {
   if (process.env.NODE_ENV === "production") return new Response("Not found", { status: 404 });
   const form = await request.formData();
@@ -29,24 +30,4 @@ export async function POST(request: Request) {
   const message = describe(result, action);
   if (form.get("from") === "poster") return seeOther(`/dev/poster?message=${encodeURIComponent(message)}`);
   return Response.json({ ok: result.kind === "done", message });
-}
-
-function describe(result: StampResult, action: "stamp" | "redeem"): string {
-  switch (result.kind) {
-    case "done":
-      if (action === "redeem") return "Reward redeemed. The card starts again at 0.";
-      return `Stamped. ${result.stamps} of ${result.count}${result.full ? ". Card full, ready to redeem." : "."}`;
-    case "cooldown":
-      return result.minutesSince < 1 ? "Already stamped just now." : `Already stamped ${result.minutesSince} min ago.`;
-    case "full":
-      return "This card is full. Redeem the reward first.";
-    case "not-full":
-      return `Only ${result.stamps} of ${result.count} stamps so far.`;
-    case "wrong-cafe":
-      return "Card from another cafe.";
-    case "removed":
-      return "Card removed.";
-    case "not-found":
-      return "No card found. Scan the poster and get a card first.";
-  }
 }

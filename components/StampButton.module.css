@@ -15,6 +15,11 @@
   transition: transform var(--fast);
 }
 
-.button:active {
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button:active:enabled {
   transform: translateY(3px);
 }

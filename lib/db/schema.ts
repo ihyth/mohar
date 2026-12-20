@@ -54,11 +54,27 @@ export const staff = pgTable(
     role: staffRole().notNull(),
     email: text(),
     phone: text(),
+    /** Set instead of deleting, so the audit log keeps who stamped. */
+    removedAt: time("removed_at"),
   },
   (t) => [
     uniqueIndex("staff_business_email_idx").on(t.businessId, t.email),
     uniqueIndex("staff_business_phone_idx").on(t.businessId, t.phone),
   ],
+);
+
+/** One-time join links. Only a hash is stored. */
+export const staffInvite = pgTable(
+  "staff_invite",
+  {
+    id: id(),
+    tokenHash: text("token_hash").notNull().unique(),
+    staffId: uuid("staff_id").notNull().references(() => staff.id, { onDelete: "cascade" }),
+    expiresAt: time("expires_at").notNull(),
+    usedAt: time("used_at"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("staff_invite_staff_idx").on(t.staffId)],
 );
 
 export const session = pgTable(
