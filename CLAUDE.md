@@ -1,5 +1,5 @@
 # Mohar
-Wallet-pass stamp cards and invites for Indian cafes. Apple Wallet + Google Wallet. No guest app.
+Free web stamp cards for Indian cafes. No guest app. Open source (MIT): anyone downloads it and runs it on their own computer.
 Full spec: docs/spec.md. Where it differs from the original PDF, docs/spec.md wins.
 
 ## Stack
@@ -24,27 +24,31 @@ Next.js App Router, TypeScript strict, Drizzle + Postgres, passkit-generator, Go
 - After changing lib/db/schema.ts, run `pnpm db:generate` and commit the migration.
 
 ## Commands
+pnpm local (real use on this computer: builds if needed, saves to .data/, prints a secret setup link on first run and an owner sign-in link) | pnpm local --build
+
 pnpm dev | pnpm test | pnpm typecheck | pnpm build | pnpm db:generate | pnpm db:push (needs DATABASE_URL)
+
+pnpm site:build (GitHub Pages site into site-out/; refuses while `pnpm local` runs, because Next.js also writes in .next)
 
 pnpm stamp:add [serial] [--skip-cooldown] | pnpm stamp:redeem [serial] (need `pnpm dev`; default is the newest card)
 
 pnpm staff:link "Name" (one-time join link) | pnpm staff:remove "Name" (signs them out everywhere). Need `pnpm dev`.
 
-pnpm owner:link "Name" (one-time link to the dashboard at /dashboard) | pnpm demo:data (30 days of made-up cards for the test cafe, dev only). Need `pnpm dev`.
+pnpm owner:link "Name" (one-time owner link) | pnpm demo:data (30 days of made-up cards for the test cafe, dev only). Need `pnpm dev`.
 
 pnpm cf:build | pnpm cf:db | pnpm cf:preview (Cloudflare build on this computer, docs/hosting.md)
 
-Dev-only pages: `/dev/poster` (guided try-out: scan, stamp, free coffee, then the staff scanner), `/dev/stamp` (KolamCard).
+Dev-only pages: `/dev/poster` (guided try-out: scan, stamp, free coffee, then the staff scanner), `/dev/stamp` (KolamCard). They make the test cafe if it's missing.
 In `pnpm dev` there is no wait between stamps (lib/dev/no-wait.ts). `KEEP_WAIT=1` brings it back. Production always waits.
-Without DATABASE_URL, dev saves to `.data/` (PGlite, one program at a time). Delete it to start fresh.
+Without DATABASE_URL, dev and `pnpm local` save to `.data/` (PGlite, one program at a time). Delete it to start fresh; `/` then goes to setup.
+Setup needs the secret in its link (`/setup/<MOHAR_SIGNIN_CODE>`), checked in the page and again in the action, so nobody else on the Wi-Fi can make themselves owner. To try setup in `pnpm dev`, start it with `MOHAR_SIGNIN_CODE` set to 20+ characters.
 If new pages give 404 in dev, restart `pnpm dev`.
 
-The home page's WhatsApp button needs `WHATSAPP_NUMBER` when the site is built.
+Two builds from one project: the app, and with `MOHAR_SITE=1` a static GitHub Pages site where only `*.site.tsx` files are pages (showcase at `/`, owner demo at `/demo/`, sample data in the browser). Owner screens live in `components/owner/` so both use them.
 
 ## Status
-Milestone 0 done, plus the guest card without Apple Wallet (docs/plan-guest-card.md, with known gaps).
-Staff scanner done: `/join/<token>`, then `/scan`. Not yet tried on a real phone (the camera needs https).
-Hosting: Cloudflare works, but plan on its $5 plan, not the free one (docs/hosting.md). Nothing is online yet.
-Apple Wallet waits until the owner buys the developer account. 
-The pilot uses the web card only: no Apple or Google Wallet work until the gate passes (docs/spec.md).
-Before the gate, build only what the pilot needs: hosting, cafe setup. Owner screen: only the read-only dashboard (`/dashboard`, numbers only).
+Open source since Dec 22, 2026: MIT, `pnpm local` for real use, GitHub Pages for the showcase and demo (`.github/workflows/pages.yml`).
+Built: guest web card, staff scanner (`/join/<token>`, then `/scan`), first-run setup (`/setup`), owner tabs (Numbers `/dashboard`, Card, Staff, Poster under `/owner/`).
+One cafe per install. Staff phones can't scan over plain Wi-Fi (the camera needs https); the computer's own camera works at localhost.
+Hosting online is optional and not set up (docs/hosting.md). Apple Wallet isn't built; Google Wallet stays off until its keys are set.
+The pilot gate in docs/spec.md is paused.

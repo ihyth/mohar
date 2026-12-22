@@ -2,6 +2,18 @@ import type { CSSProperties } from "react";
 
 const DARK = "#3a0510";
 const LIGHT = "#ffffff";
+/** Colours offered when a cafe sets up its card. Any other colour works too. */
+export const CAFE_COLOURS = [
+  { name: "Hibiscus red", hex: "#d21f3c" },
+  { name: "Marigold", hex: "#e8770c" },
+  { name: "Leaf green", hex: "#0b6e4f" },
+  { name: "Peacock blue", hex: "#0f5f7a" },
+  { name: "Indigo", hex: "#33308a" },
+  { name: "Plum", hex: "#6d2459" },
+  { name: "Coffee brown", hex: "#5a3a26" },
+  { name: "Charcoal", hex: "#262626" },
+] as const;
+
 /** Rangoli powders, best first. */
 const POWDERS = ["#ffb800", "#ffffff", "#087a4c", "#1d4fd8", "#e0245e"];
 

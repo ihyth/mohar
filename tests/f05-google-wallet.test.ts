@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Db } from "@/lib/db/client";
 import { openLocal } from "@/lib/db/local";
+import { ensureTestCafe } from "@/lib/db/seed";
 import * as s from "@/lib/db/schema";
 import { sendDueUpdates } from "@/lib/google/updates";
 import { googleApi, googleConfig, saveToGoogle, saveUrl, type GoogleApi } from "@/lib/google/wallet";
@@ -26,6 +27,7 @@ let serial: string;
 
 beforeAll(async () => {
   db = await openLocal("memory://");
+  await ensureTestCafe(db);
   serial = (await claimPass(db, "test-cafe"))!;
 });
 

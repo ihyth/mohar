@@ -9,16 +9,19 @@ export const cardCookieName = (slug: string) => `card_${slug}`;
 
 export const STAFF_COOKIE = "staff";
 
+// Hosted, the site is always https. On your own computer phones use plain http over Wi-Fi,
+// and browsers drop "Secure" cookies there, so nobody could stay signed in.
+export const HTTPS_ONLY = process.env.NODE_ENV === "production" && process.env.MOHAR_LOCAL_DB !== "1";
+const SECURE = HTTPS_ONLY ? "; Secure" : "";
+
 export function staffCookie(token: string, expires: Date) {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
-  return `${STAFF_COOKIE}=${token}; Path=/; Expires=${expires.toUTCString()}; HttpOnly; SameSite=Lax${secure}`;
+  return `${STAFF_COOKIE}=${token}; Path=/; Expires=${expires.toUTCString()}; HttpOnly; SameSite=Lax${SECURE}`;
 }
 
 /** Remembers the guest's card on this browser. Empty serial forgets it. */
 export function cardCookie(slug: string, serial: string) {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
   const age = serial ? 365 * 24 * 3600 : 0;
-  return `${cardCookieName(slug)}=${serial}; Path=/; Max-Age=${age}; HttpOnly; SameSite=Lax${secure}`;
+  return `${cardCookieName(slug)}=${serial}; Path=/; Max-Age=${age}; HttpOnly; SameSite=Lax${SECURE}`;
 }
 
 /** False for a form sent by another website. Card pages hide their address, so their Origin can be "null". */

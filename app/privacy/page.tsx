@@ -32,7 +32,7 @@ export default async function Privacy({ searchParams }: Props) {
       <h2>What we don’t ask for</h2>
       <p>Your name, phone number, email or location.</p>
       <h2>Who uses it</h2>
-      <p>The cafe whose card it is, to count your stamps. Mohar runs the card for them and doesn’t sell the data.</p>
+      <p>Only the cafe whose card it is, to count your stamps. The cafe runs this card system itself. Nobody sells the data.</p>
       <h2>On this phone</h2>
       <p>One cookie remembers your card, so scanning the poster again opens it.</p>
       <h2>Saving it to WhatsApp</h2>

@@ -1,8 +1,8 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { createInvite, removeStaff } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
-import { DEMO_SLUG } from "@/lib/db/seed";
-import { card, staff } from "@/lib/db/schema";
+import { ensureTestCafe } from "@/lib/db/seed";
+import { staff } from "@/lib/db/schema";
 import { seeOther } from "@/lib/http";
 
 /** Makes join links and removes people at the test cafe. Does not exist in production. */
@@ -12,8 +12,7 @@ export async function POST(request: Request) {
   const role = form.get("role") === "owner" ? "owner" : "staff";
   const name = String(form.get("name") ?? "").trim() || (role === "owner" ? "Test owner" : "Test scanner");
   const db = await getDb();
-  const [cafe] = await db.select({ id: card.businessId }).from(card).where(eq(card.slug, DEMO_SLUG));
-  const businessId = cafe!.id;
+  const businessId = await ensureTestCafe(db);
   let [person] = await db
     .select()
     .from(staff)

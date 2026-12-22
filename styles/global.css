@@ -34,6 +34,11 @@ input {
   color: inherit;
 }
 
+/* Browsers make a fieldset at least as wide as its content, so a row of swatches would push the page sideways. */
+fieldset {
+  min-inline-size: 0;
+}
+
 ::selection {
   background: var(--turmeric);
   color: var(--maroon);
@@ -42,4 +47,9 @@ input {
 :focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 4px;
+}
+
+/* Owner pages are white: keep the overscroll white too. */
+html:has([data-theme="owner"]) {
+  background: var(--white);
 }

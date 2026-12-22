@@ -281,6 +281,7 @@ Big, round and solid. One main action per screen. A 10-year-old should know what
 ### Navigation
 - **Home page:** the name Mohar at 34px on the left, and one maroon link on the right.
 - **Guest and staff pages:** no menu.
+- **Owner screens:** four tabs, Numbers, Card, Staff and Poster, each with a drawn icon. On a phone they are a bar fixed to the bottom; from 760px they sit under the red band and stay there as you scroll. The current tab is red with a pale red patch behind its icon.
 
 ### Kolam Card
 The stamp card, and the heart of the product (`components/KolamCard.tsx`).
@@ -310,9 +311,23 @@ Motion shows something being drawn, dropped, spread or swept.
 
 **The Quiet Counter Rule.** Staff see hundreds of cards a day. On the scanner, cards arrive already drawn. Only the sheet and the new stamp move.
 
-## Owner dashboard charts
-The owner page (`/dashboard`) is the one white page: maroon ink, a red header band. Charts are hand-built, no library.
+## Owner screens
+The owner pages are the one white part of Mohar (`[data-theme="owner"]` in `styles/tokens.css`): white page, maroon ink, red for actions and the current tab. A red band at the top carries the cafe's name and the page title. They live in `components/owner/`, so the app and the GitHub Pages demo draw the same screens.
+
+### Setup
+`/setup`, the first thing a new install shows. One question per screen: the cafe's name and area, its colour, the reward and the number of stamps, then the owner's name. The whole page takes the cafe's colour as soon as it is picked, and the real KolamCard sits beside the questions, so the owner sees their card while they make it. Dots show how far along they are. Problems show under the field, in a sentence that says what to do.
+
+### Card, Staff and Poster
+- **Card:** the same fields as setup, with the card preview on top on a phone and beside the form, held in place, on a computer. Once guests have cards the stamp count is locked, with a sentence that says why.
+- **Staff:** one list, owners first. "Add someone" asks for a name and what they may do, then shows their link as a big QR with "Send on WhatsApp" and "Copy link". Removing someone asks once more in place; there are no pop-up boxes.
+- **Poster:** an A5 poster in the cafe's colour with the QR on a white panel, ready for "Print poster". Print hides everything else.
+
+### Dashboard charts
+Charts are hand-built, no library.
 One colour per chart. Busy hours colours only the busiest bar in red; the rest are a pale red. Bars are at most 24px wide with 4px rounded tops and a square base. Ranked bars (funnel, staff) are one red, thin, with the number at the end. Axes are quiet; text is maroon, never the bar colour. Every chart has a tap, hover and arrow-key readout and a "Show as numbers" table. Bars grow once; reduced motion is a fade.
+
+### Demo band
+On GitHub Pages the owner screens carry a turmeric band at the top: "Demo with made-up numbers. Nothing is saved."
 
 ## Do's and Don'ts
 

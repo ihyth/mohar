@@ -1,63 +1,4 @@
-/* The owner's page. White ground so numbers read easily; the red doorstep is the header band. */
-.sheet {
-  --soft: color-mix(in srgb, var(--maroon) 62%, var(--white));
-  --line: color-mix(in srgb, var(--maroon) 14%, var(--white));
-  --quiet: color-mix(in srgb, var(--red) 30%, var(--white));
-  min-height: 100dvh;
-  background: var(--white);
-  color: var(--maroon);
-}
-
-.band {
-  background: var(--red);
-  color: var(--white);
-  padding: var(--space-5) var(--space-4) var(--space-6);
-}
-.bandIn {
-  display: grid;
-  gap: var(--space-2);
-  max-width: 608px;
-  margin: 0 auto;
-}
-.cafe {
-  font-size: 18px;
-  font-weight: 700;
-  opacity: 0.9;
-}
-.band h1 {
-  font-size: 38px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-.scanLink {
-  justify-self: start;
-  display: inline-grid;
-  place-items: center;
-  min-height: 48px;
-  margin-top: var(--space-2);
-  padding: 4px var(--space-4) 0;
-  border-radius: 14px;
-  border: 3px solid var(--white);
-  color: var(--white);
-  font-size: 18px;
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform var(--press);
-}
-.scanLink:active {
-  transform: scale(0.97);
-}
-
-.main {
-  display: grid;
-  gap: var(--space-6);
-  max-width: 640px;
-  margin: 0 auto;
-  padding: var(--space-5) var(--space-4) var(--space-8);
-}
-
+/* The Numbers page: today, the charts, and the latest visits. Colours come from the owner theme. */
 .sectionTitle,
 .chartTitle {
   font-size: 22px;
@@ -171,7 +112,6 @@
   border-bottom: 2px solid var(--line);
   touch-action: pan-y;
   outline-offset: 4px;
-  border-radius: 2px;
 }
 .cell {
   display: flex;
@@ -325,8 +265,5 @@
 @media (max-width: 380px) {
   .hero b {
     font-size: 44px;
-  }
-  .band h1 {
-    font-size: 32px;
   }
 }

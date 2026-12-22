@@ -7,6 +7,7 @@ import { GET as readCard } from "@/app/api/card/[serial]/route";
 import { POST as getMyCard } from "@/app/api/passes/route";
 import { setDb, type Db } from "@/lib/db/client";
 import { openLocal } from "@/lib/db/local";
+import { ensureTestCafe } from "@/lib/db/seed";
 import * as s from "@/lib/db/schema";
 import { NOTICE_VERSION } from "@/lib/pass/service";
 import { saveCardLink } from "@/lib/whatsapp";
@@ -19,6 +20,7 @@ const day = (n: number) => new Date(start.getTime() + n * 86_400_000);
 
 beforeAll(async () => {
   db = await openLocal("memory://");
+  await ensureTestCafe(db);
   setDb(db);
   const [person] = await db.select().from(s.staff);
   const [place] = await db.select().from(s.outlet);

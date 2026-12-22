@@ -7,6 +7,7 @@ import { POST as stampRoute } from "@/app/api/stamp/route";
 import { chooseOutlet, createInvite, getSession, join, readInvite, removeStaff } from "@/lib/auth/session";
 import { setDb, type Db } from "@/lib/db/client";
 import { openLocal } from "@/lib/db/local";
+import { ensureTestCafe } from "@/lib/db/seed";
 import * as s from "@/lib/db/schema";
 import { claimPass } from "@/lib/pass/service";
 import { describe as words, lastVisitWords } from "@/lib/stamp/words";
@@ -18,6 +19,7 @@ const later = (days: number) => new Date(now.getTime() + days * 86_400_000);
 
 beforeAll(async () => {
   db = await openLocal("memory://");
+  await ensureTestCafe(db);
   setDb(db);
   cafeId = (await db.select().from(s.business))[0]!.id;
 });

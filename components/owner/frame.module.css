@@ -1,0 +1,214 @@
+/* The owner pages' frame. White paper, the red doorstep on top, tabs at the bottom of a phone. */
+.sheet {
+  --width: 608px;
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--ink);
+  /* Room for the tab bar, which sits over the bottom of the page on phones. */
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+.sheet[data-wide] {
+  --width: 928px;
+}
+
+.notice {
+  padding: 10px var(--space-4) 8px;
+  background: var(--turmeric);
+  color: var(--maroon);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+}
+.notice a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.band {
+  --ink: var(--white);
+  background: var(--red);
+  color: var(--white);
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+.bandIn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: var(--width);
+  margin: 0 auto;
+}
+.heading {
+  display: grid;
+  gap: var(--space-1);
+}
+.cafe {
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 700;
+}
+.band h1 {
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.scan {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 3px var(--space-4) 0;
+  border: 3px solid var(--white);
+  border-radius: 14px;
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    transform var(--press),
+    background-color 160ms ease-out;
+}
+.scan svg {
+  margin-top: -3px;
+}
+.scan:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .scan:hover {
+    background: color-mix(in srgb, var(--white) 14%, var(--red));
+  }
+}
+
+/* Phones: a bar of four tabs along the bottom, in reach of a thumb. */
+.tabs {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 24px -18px color-mix(in srgb, var(--maroon) 60%, transparent);
+}
+.tabsIn {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: var(--width);
+  margin: 0 auto;
+}
+.tab {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 6px 0 4px;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.tabIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 30px;
+  border-radius: 15px;
+  transition:
+    background-color 160ms ease-out,
+    transform var(--press);
+}
+.tab:active .tabIcon {
+  transform: scale(0.94);
+}
+.tab[aria-current="page"] {
+  color: var(--red);
+}
+.tab[aria-current="page"] .tabIcon {
+  background: color-mix(in srgb, var(--red) 12%, var(--white));
+}
+.tab:focus-visible {
+  outline-offset: -4px;
+}
+
+.main {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  max-width: calc(var(--width) + 2 * var(--space-4));
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-8);
+}
+
+/* Bigger screens: the tabs sit under the band and stay at the top as you scroll. */
+@media (min-width: 760px) {
+  .sheet {
+    padding-bottom: 0;
+  }
+  .band h1 {
+    font-size: 42px;
+  }
+  .tabs {
+    position: sticky;
+    top: 0;
+    padding: 0 var(--space-4);
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+  }
+  .tabsIn {
+    display: flex;
+    gap: var(--space-2);
+  }
+  .tab {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 58px;
+    padding: 4px var(--space-3) 0;
+    margin-bottom: -1px;
+    border-bottom: 3px solid transparent;
+    font-size: 17px;
+  }
+  .tabIcon {
+    width: auto;
+    height: auto;
+    margin-top: -4px;
+  }
+  .tab[aria-current="page"] {
+    border-bottom-color: var(--red);
+  }
+  .tab[aria-current="page"] .tabIcon {
+    background: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tab:not([aria-current="page"]):hover {
+      color: var(--maroon);
+    }
+  }
+}
+
+@media print {
+  .notice,
+  .band,
+  .tabs {
+    display: none;
+  }
+  .sheet {
+    min-height: 0;
+    padding: 0;
+  }
+  .main {
+    max-width: none;
+    padding: 0;
+  }
+}

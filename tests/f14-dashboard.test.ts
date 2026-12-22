@@ -160,3 +160,40 @@ describe("F14 who opens the dashboard", () => {
     expect(await getSession(db, token)).toBeNull();
   });
 });
+
+describe("F14 the Pages demo draws the same numbers", () => {
+  it("gives the same numbers from plain visits as the database gives", async () => {
+    const { statsFromVisits } = await import("@/lib/stats/fromVisits");
+    const { sampleCafe } = await import("@/lib/stats/sample");
+    const fresh = await openLocal("memory://");
+    const demo = await makeCafeOn(fresh, "Demo", "demo-cafe");
+    const crew = new Map<string, string>();
+    for (const name of ["Asha", "Ravi", "Meena"]) {
+      crew.set(name, (await fresh.insert(s.staff).values({ businessId: demo.businessId, name, role: "staff" }).returning())[0]!.id);
+    }
+    const sample = sampleCafe({ now, outlet: "Demo outlet" });
+    for (const c of sample.cards) {
+      const [p] = await fresh
+        .insert(s.pass)
+        .values({ serial: serial(), cardId: demo.cardId, authToken: "t", stamps: c.stamps, cycles: c.cycles, createdAt: c.createdAt })
+        .returning();
+      for (const v of c.visits) {
+        await fresh.insert(s.visit).values({ passId: p!.id, staffId: crew.get(v.staff)!, outletId: demo.outletId, kind: v.kind, createdAt: v.at });
+      }
+    }
+    for (const days of [7, 30]) {
+      expect(statsFromVisits(sample.visits, sample.cards, days, now)).toEqual(await ownerStats(fresh, demo.businessId, days, now));
+    }
+    expect(sample.visits.length).toBeGreaterThan(150);
+  });
+});
+
+async function makeCafeOn(on: Db, name: string, slug: string) {
+  const [b] = await on.insert(s.business).values({ name }).returning();
+  const [o] = await on.insert(s.outlet).values({ businessId: b!.id, name: `${name} outlet`, lat: 0, lng: 0, address: "x" }).returning();
+  const [c] = await on
+    .insert(s.card)
+    .values({ businessId: b!.id, slug, title: name, brandColour: "#d21f3c", textColour: "#ffffff", rewardText: "Free coffee" })
+    .returning();
+  return { businessId: b!.id, outletId: o!.id, cardId: c!.id };
+}

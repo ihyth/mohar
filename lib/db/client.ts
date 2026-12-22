@@ -23,10 +23,11 @@ export function getDb(): Promise<Db> {
 async function connect(): Promise<Db> {
   const url = process.env.DATABASE_URL;
   if (url) return drizzle(postgres(url), { schema });
-  // Bundlers drop this branch from production builds, and PGlite with it.
-  if (process.env.NODE_ENV !== "production") {
+  // On your own computer (`pnpm dev` or `pnpm local`), cards are saved in .data/.
+  // Hosted builds fix MOHAR_LOCAL_DB to "", so bundlers drop this branch, and PGlite with it.
+  if (process.env.NODE_ENV !== "production" || process.env.MOHAR_LOCAL_DB === "1") {
     const { openLocal } = await import("./local");
-    return openLocal(".data/pglite");
+    return openLocal(process.env.MOHAR_DATA_DIR ?? ".data/pglite");
   }
   throw new Error("DATABASE_URL is not set. See .env.example.");
 }

@@ -45,8 +45,10 @@ export async function readInvite(db: Db, token: string, now = new Date()) {
   return row ?? null;
 }
 
+export type SignedIn = { token: string; expiresAt: Date; role: "owner" | "staff" };
+
 /** Uses up a join link and signs the person in on this phone. */
-export function join(db: Db, token: string, now = new Date()): Promise<{ token: string; expiresAt: Date; role: "owner" | "staff" } | null> {
+export function join(db: Db, token: string, now = new Date()): Promise<SignedIn | null> {
   return db.transaction(async (tx) => {
     // One statement, so two taps can't both use the link.
     const [invite] = await tx
@@ -55,22 +57,31 @@ export function join(db: Db, token: string, now = new Date()): Promise<{ token: 
       .where(usable(token, now))
       .returning({ staffId: staffInvite.staffId });
     if (!invite) return null;
-    const [person] = await tx
-      .select()
-      .from(staff)
-      .where(and(eq(staff.id, invite.staffId), isNull(staff.removedAt)));
-    if (!person) return null;
-    const outlets = await tx.select({ id: outlet.id }).from(outlet).where(eq(outlet.businessId, person.businessId)).limit(2);
-    const sessionToken = newToken();
-    const expiresAt = new Date(now.getTime() + SESSION_DAYS * DAY);
-    await tx.insert(session).values({
-      tokenHash: hash(sessionToken),
-      staffId: person.id,
-      outletId: outlets.length === 1 ? outlets[0]!.id : null,
-      expiresAt,
-    });
-    return { token: sessionToken, expiresAt, role: person.role };
+    return openSession(tx, invite.staffId, now);
   });
+}
+
+/** Signs someone in on this browser without a link: the owner who just set up the cafe. */
+export function signIn(db: Db, staffId: string, now = new Date()): Promise<SignedIn | null> {
+  return openSession(db, staffId, now);
+}
+
+async function openSession(db: Db, staffId: string, now: Date): Promise<SignedIn | null> {
+  const [person] = await db
+    .select()
+    .from(staff)
+    .where(and(eq(staff.id, staffId), isNull(staff.removedAt)));
+  if (!person) return null;
+  const outlets = await db.select({ id: outlet.id }).from(outlet).where(eq(outlet.businessId, person.businessId)).limit(2);
+  const sessionToken = newToken();
+  const expiresAt = new Date(now.getTime() + SESSION_DAYS * DAY);
+  await db.insert(session).values({
+    tokenHash: hash(sessionToken),
+    staffId: person.id,
+    outletId: outlets.length === 1 ? outlets[0]!.id : null,
+    expiresAt,
+  });
+  return { token: sessionToken, expiresAt, role: person.role };
 }
 
 export async function getSession(db: Db, token: string | undefined, now = new Date()): Promise<StaffSession | null> {

@@ -1,74 +1,41 @@
-import Link from "next/link";
-import { whatsappLink } from "@/lib/whatsapp";
-import { Colours } from "./_home/Colours";
+import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { Doorstep } from "@/components/Doorstep";
-import { Loop } from "./_home/Loop";
-import css from "./_home/home.module.css";
-import { TryIt } from "./_home/TryIt";
+import guest from "@/components/guest.module.css";
+import { getSession } from "@/lib/auth/session";
+import { firstCafe } from "@/lib/cafe/service";
+import { cafeStyle } from "@/lib/colour";
+import { getDb } from "@/lib/db/client";
+import { STAFF_COOKIE } from "@/lib/http";
 
-export default function Home() {
-  const link = whatsappLink();
-  const missing = !link && process.env.NODE_ENV !== "production";
-  // Until the number is set, the live site offers the demo instead of a dead button.
-  const href = link ?? (missing ? "#whatsapp" : "#try");
-  const label = link || missing ? "Message us on WhatsApp" : "Try it yourself";
+export const metadata: Metadata = { robots: { index: false } };
+
+/** The front door of this install: setup the first time, then the right page for whoever comes. */
+export default async function FrontDoor() {
+  // Read the cookie first: it tells Next.js to build this page per request.
+  const token = (await cookies()).get(STAFF_COOKIE)?.value;
+  const db = await getDb();
+  const cafe = await firstCafe(db);
+  if (!cafe) redirect("/setup");
+  const me = await getSession(db, token);
+  if (me) redirect(me.role === "owner" ? "/dashboard" : "/scan");
 
   return (
-    <>
-      <header className={css.hero}>
-        <nav className={css.nav}>
-          <span className={css.name}>Mohar</span>
-          <a href="#try">See it work</a>
-        </nav>
-        <Doorstep shape="wide" className={css.doorstep} />
-        <div className={css.pitch}>
-          <h1>
-            <span>Come back.</span> <span>Join the dots.</span>
-          </h1>
-          <div className={css.offer}>
-            <p>A stamp card on your guest’s own phone. Every visit joins one more dot. Finish it, and the coffee’s free.</p>
-            <a className={css.cta} href={href}>{label}</a>
-          </div>
+    <div className={guest.ground} style={cafeStyle(cafe.colour)}>
+      <header className={guest.welcome}>
+        <div className={guest.sign}>
+          <strong>{cafe.name}</strong>
+          <span>Stamp cards</span>
         </div>
+        <Doorstep shape="small" />
       </header>
-
-      <main>
-        <TryIt />
-        <Colours />
-
-        <section className={css.facts}>
-          <h2>What you won’t need</h2>
-          <dl>
-            <div>
-              <Loop at={0} />
-              <dt>No app</dt>
-              <dd>Guests scan the poster on your counter and their card opens. Scanning again brings it back.</dd>
-            </div>
-            <div>
-              <Loop at={1} />
-              <dt>No machine</dt>
-              <dd>Your staff stamp cards with the phones they already carry. You choose who can.</dd>
-            </div>
-            <div>
-              <Loop at={2} />
-              <dt>No forms</dt>
-              <dd>We don’t ask guests for a name or a number. They can delete their card whenever they like.</dd>
-            </div>
-          </dl>
-        </section>
+      <main className={guest.page}>
+        <h1>Here for a stamp card?</h1>
+        <p>Scan the poster at the counter with your phone camera. Your card opens straight away.</p>
+        <h2>Work here?</h2>
+        <p>Open the link you were sent, on this phone. The owner can make you a new one.</p>
       </main>
-
-      <footer className={css.close}>
-        <div className={css.border} aria-hidden="true" />
-        <h2>Put one on your counter</h2>
-        <a className={css.cta} href={href}>{label}</a>
-        {missing && (
-          <p id="whatsapp" className={css.setup}>
-            Only you can see this: add WHATSAPP_NUMBER to .env and restart, and these buttons will open your WhatsApp.
-          </p>
-        )}
-        <Link href="/privacy">What we keep about guests</Link>
-      </footer>
-    </>
+    </div>
   );
 }

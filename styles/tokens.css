@@ -48,3 +48,17 @@
   --action: var(--turmeric);
   --on-action: var(--maroon);
 }
+
+/* Owner screens: white paper and maroon print, so numbers and forms read easily.
+   The red doorstep runs along the top. Red marks actions and where you are, nothing else. */
+[data-theme="owner"] {
+  color-scheme: light;
+  --ground: var(--white);
+  --ink: var(--maroon);
+  --soft: color-mix(in srgb, var(--maroon) 62%, var(--white));
+  --line: color-mix(in srgb, var(--maroon) 14%, var(--white));
+  --wash: color-mix(in srgb, var(--maroon) 4%, var(--white));
+  --quiet: color-mix(in srgb, var(--red) 30%, var(--white));
+  --action: var(--red);
+  --on-action: var(--white);
+}

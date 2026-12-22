@@ -1,0 +1,116 @@
+/* Shared by the Card, Staff and Poster pages. */
+.split {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+/* Grid children may shrink below their content, so a row of swatches wraps instead of widening the page. */
+.split > * {
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    column-gap: var(--space-8);
+  }
+  .split > .side {
+    order: 2;
+    position: sticky;
+    top: 82px;
+  }
+}
+
+.form {
+  display: grid;
+  gap: var(--space-7);
+}
+.group {
+  display: grid;
+  gap: var(--space-4);
+}
+.group h2,
+.title {
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.intro {
+  max-width: 60ch;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.save {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 420px;
+}
+.status {
+  min-height: 24px;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+/* A plain note: a tinted panel with a full border, never a bar down one side. */
+.note {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--wash);
+  font-size: 17px;
+  line-height: 24px;
+}
+.note strong {
+  font-size: 18px;
+  font-weight: 800;
+}
+.warn {
+  border-color: color-mix(in srgb, var(--turmeric) 70%, var(--maroon));
+  background: color-mix(in srgb, var(--turmeric) 22%, var(--white));
+}
+
+/* Secondary actions: outlined, the same shape as the main button but quieter. */
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: 4px var(--space-5) 0;
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--maroon);
+  font-size: 19px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--press),
+    border-color 160ms ease-out;
+}
+.ghost svg {
+  margin-top: -4px;
+}
+.ghost:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ghost:hover {
+    border-color: var(--maroon);
+  }
+}
+.ghost:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

@@ -59,3 +59,80 @@ export function funnel(cards: CardRow[]) {
 
 /** "60%" of a whole, or null when there is no whole. */
 export const percent = (part: number, whole: number) => (whole ? `${Math.round((part / whole) * 100)}%` : null);
+
+const hourFormat = new Intl.DateTimeFormat("en-GB", { timeZone: IST, hour: "2-digit", hourCycle: "h23" });
+
+/** The hour in India, 0 to 23. */
+export const hourOf = (at: Date) => Number(hourFormat.format(at));
+
+export const RANGES = [7, 30] as const;
+
+export type Kind = "stamp" | "redeem";
+export type Latest = { at: Date; kind: Kind; staff: string; outlet: string };
+export type Tally = { name: string; n: number };
+
+/** Everything the owner dashboard draws. */
+export type OwnerStats = {
+  days: number;
+  perDay: { day: string; stamps: number; rewards: number }[];
+  perHour: { hour: number; n: number }[];
+  busiest: number | null;
+  funnel: { label: string; n: number }[];
+  staff: Tally[];
+  outlets: Tally[];
+  latest: Latest[];
+  today: { newCards: number; stamps: number; rewards: number };
+  total: { stamps: number; rewards: number; newCards: number };
+};
+
+/** Most first; ties by name, so the order never jumps about. */
+export const ranked = (rows: Tally[]) => [...rows].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+
+/** Turns counts (from the database, or from the demo's made-up visits) into what the dashboard draws. */
+export function assemble({
+  now,
+  days,
+  byDay,
+  byHour,
+  byStaff,
+  byOutlet,
+  started,
+  latest,
+}: {
+  now: Date;
+  days: number;
+  byDay: { day: string; kind: Kind; n: number }[];
+  byHour: { hour: number; n: number }[];
+  byStaff: Tally[];
+  byOutlet: Tally[];
+  /** Cards started in the window. */
+  started: (CardRow & { day: string })[];
+  latest: Latest[];
+}): OwnerStats {
+  const tally = (kind: Kind) => {
+    const map = new Map<string, number>();
+    for (const r of byDay) if (r.kind === kind) map.set(r.day, (map.get(r.day) ?? 0) + r.n);
+    return map;
+  };
+  const stamps = tally("stamp");
+  const rewards = tally("redeem");
+  const today = dayKey(now);
+  const perHour = fillHours(byHour);
+  const sum = (m: Map<string, number>) => [...m.values()].reduce((a, b) => a + b, 0);
+  return {
+    days,
+    perDay: dayKeys(now, days).map((day) => ({ day, stamps: stamps.get(day) ?? 0, rewards: rewards.get(day) ?? 0 })),
+    perHour,
+    busiest: busiestHour(perHour),
+    funnel: funnel(started),
+    staff: ranked(byStaff),
+    outlets: ranked(byOutlet),
+    latest,
+    today: {
+      newCards: started.filter((c) => c.day === today).length,
+      stamps: stamps.get(today) ?? 0,
+      rewards: rewards.get(today) ?? 0,
+    },
+    total: { stamps: sum(stamps), rewards: sum(rewards), newCards: started.length },
+  };
+}

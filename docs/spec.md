@@ -17,9 +17,9 @@ Taken from the product plan PDF (Dec 20, 2026), with corrections. **[changed]** 
 ## Features (v1)
 | # | Feature | Acceptance test |
 |---|---|---|
-| F1 | Sign-in **[changed]** | Pilot: owner signs in by email, staff join by a one-time link. No password. Session lasts 30 days. Phone OTP comes in Milestone 6 |
-| F2 | Business and outlets | Up to 10 outlets with map pin; each saves lat, lng |
-| F3 | Card designer | Changing colour or stamp count updates both previews instantly |
+| F1 | Sign-in **[changed, built]** | No passwords. Setup signs in the first owner; it needs the secret setup link `pnpm local` opens (or `MOHAR_SIGNIN_CODE` online), so another device on the Wi-Fi can't claim the cafe first. Owners add staff and other owners from `/owner/staff`, each with a one-time join link. `pnpm local` prints a rescue link (`/owner-signin/<code>`) for a locked-out owner. Session lasts 30 days |
+| F2 | Business and outlets **[changed, built]** | One cafe per install, set up once at `/setup`, with one area. More outlets and map pins wait |
+| F3 | Card designer **[built]** | `/setup` and `/owner/card`: changing the colour, reward or stamp count updates the card preview at once. The stamp count is locked once guests have cards |
 | F4 | Apple pass (.pkpass, store card) | Adds on an iPhone from the landing page |
 | F5 | Google pass (LoyaltyClass + Object) | Save link adds the card on Android |
 | F6 | Guest landing with consent | Right wallet button first by device; consent line visible before add |
@@ -29,8 +29,8 @@ Taken from the product plan PDF (Dec 20, 2026), with corrections. **[changed]** 
 | F10 | Change message | Lock-screen note reads "N of M stamps" on each update |
 | F11 | Reward and reset | Full card shows Give the reward; redeem resets to 0 and adds a cycle |
 | F12 | Invite becomes a stamp card | First door scan flips the pass to a stamp card with stamp 1 |
-| F13 | Share kit | A5 QR poster PDF; WhatsApp link with preview image |
-| F14 | Owner home **[built, read-only]** | `/dashboard`, opened from a one-time owner link (`pnpm owner:link`). Today: new cards, stamps, free rewards. 7 or 30 days: stamps per day, busy hours (Indian time), where cards get to, who stamped, latest 10. Numbers only, never guest details |
+| F13 | Share kit **[changed, built]** | `/owner/poster`: an A5 poster to print (or save as PDF from the print box), with the QR to `/c/<slug>`. Staff links go out by WhatsApp from `/owner/staff` |
+| F14 | Owner home **[built]** | `/dashboard`, the Numbers tab of the owner screens. Today: new cards, stamps, free rewards. 7 or 30 days: stamps per day, busy hours (Indian time), where cards get to, who stamped, latest 10. Numbers only, never guest details |
 | F15 | Web card **[added]** | `/p/:serial` shows the card and the same QR for guests without a working wallet |
 
 v1.1: campaign messages (max 1 a week), UPI autopay plans, manager role, referral stamp, Tamil and Hindi.
@@ -98,7 +98,7 @@ Values are in `styles/tokens.css`.
 - S2 Scanner: full-screen camera, outlet and staff name at top, torch bottom-left. **[changed]** No "Type code": codes are 22 characters, too long to type.
 - S3 Result sheet: large KolamCard, state line, one 72px button. Returns to the scanner after 1.5 s. Errors replace the button with one sentence on a red band.
 
-**Owner (light)**
+**Owner (light)** **[changed]** Built as one setup flow and four tabs: Numbers (O2), Card (O3), Staff and Poster (O4). Settings (O5) waits.
 - O1 Onboarding: business, outlet, card; ends on Share.
 - O2 Home: three StatTiles, recent visits, "Share card".
 - O3 Card designer: controls left, live previews right.
@@ -123,7 +123,9 @@ Values are in `styles/tokens.css`.
 | 5 | Owner app O1 to O5 **[order changed]** | A friend sets up in under 10 minutes |
 | 6 | Rate limits, error tracking, backups, deploy, phone OTP, billing | Every acceptance test passes |
 
-**Pilot (decided Dec 20, 2026):** web card only. Apple and Google Wallet wait until after the gate. The pilot therefore needs a basic staff scanner, hosting and cafe setup before the gate; only the read-only owner dashboard (F14) was added, at the owner's request. Card designer, settings and sign-up still wait.
+**Open source (decided Dec 22, 2026):** Mohar is now a hobby project on GitHub under the MIT licence. Anyone can download it and run it on their own computer with `pnpm local`: one cafe per install, saved in `.data/`. GitHub Pages shows a showcase and a demo of the owner screens with made-up numbers (the `*.site.tsx` pages). The pilot, the gate and pricing below are paused, and there is no "message us" button any more.
+
+**Pilot (decided Dec 20, 2026, paused Dec 22):** web card only. Apple and Google Wallet wait until after the gate. The pilot therefore needs a basic staff scanner, hosting and cafe setup before the gate; only the read-only owner dashboard (F14) was added, at the owner's request. Card designer, settings and sign-up still wait.
 
 **Gate (all must hold):** 2 of 3 pilot cafes still stamp in week 4 and pay for the next month; at least 30% of guests asked get the web card; at least 5 other cafes say yes at ₹999/month, or one chain deal.
 

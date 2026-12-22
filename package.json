@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "next dev -H 0.0.0.0",
     "build": "next build",
+    "site:build": "node scripts/site.mjs",
     "start": "next start",
+    "local": "node scripts/local.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
@@ -20,6 +22,9 @@
     "owner:link": "node scripts/staff.mjs owner",
     "demo:data": "node scripts/demo.mjs",
     "staff:remove": "node scripts/staff.mjs remove"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
     "@zxing/browser": "^0.2.1",
@@ -42,5 +47,6 @@
     "typescript": "^7.1.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.176.0"
-  }
+  },
+  "packageManager": "pnpm@12.30.1"
 }

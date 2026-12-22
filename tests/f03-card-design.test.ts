@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { kolamDots, SHAPES } from "@/components/Doorstep";
 import { cafeStyle, cafeTheme, contrast } from "@/lib/colour";
 import { cardLoop } from "@/lib/kolam";
-import { whatsappLink } from "@/lib/whatsapp";
 
 describe("F3 card design", () => {
   it("keeps text readable on any cafe colour, ground and powders alike", () => {
@@ -53,10 +52,5 @@ describe("F3 card design", () => {
       }
       expect(passed.size).toBe(dots.size * 4);
     }
-  });
-
-  it("links to WhatsApp only when a number is set", () => {
-    expect(whatsappLink("")).toBeNull();
-    expect(whatsappLink("+91 98123 45678")).toMatch(/^https:\/\/wa\.me\/919812345678\?text=/);
   });
 });
